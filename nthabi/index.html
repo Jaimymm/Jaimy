@@ -107,8 +107,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .ph figcaption{margin-top:14px;font-style:italic;font-size:17px;color:var(--soft)}
 .song{margin:0 auto 24px;max-width:420px}
 .song-t{margin:0 0 10px;font-size:17px;color:var(--soft);font-style:italic}
-.yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#e9dfcd;border:1px solid var(--line);box-shadow:0 10px 24px rgba(110,90,55,.18)}
-.yt iframe,.yt>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.am{display:block;width:100%;height:175px;border:0;border-radius:14px;overflow:hidden;background:transparent;box-shadow:0 10px 24px rgba(110,90,55,.18)}
 .name{font-family:"Pinyon Script",cursive;font-size:clamp(46px,12vw,68px);line-height:1.1;color:var(--gold);margin:0}
 .q{margin:6px 0 0;font-weight:600;font-size:clamp(36px,9vw,54px);line-height:1.08;text-wrap:balance}
 .msg{margin:22px auto 0;max-width:420px;font-style:italic;font-size:clamp(19px,4.6vw,22px);color:#4a3d2c}
@@ -130,7 +129,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  </figure>
  <div class="song">
   <p class="song-t">♪ Our song · RAYE — <i>Where Is My Husband!</i></p>
-  <div class="yt"><div id="yt"></div></div>
+  <iframe class="am" title="RAYE — Where Is My Husband! on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/za/album/where-is-my-husband/1838737596?i=1838737598&amp;theme=light" loading="lazy"></iframe>
  </div>
  <div id="ask">
   <p class="name" id="nm">Nthabi,</p>
@@ -197,14 +196,5 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  }
 }
 </script>
-<script>
-var ytP=null,ytWant=false;
-function onYouTubeIframeAPIReady(){
- ytP=new YT.Player('yt',{videoId:'rK5TyISxZ_M',playerVars:{playsinline:1,rel:0,modestbranding:1},
-  events:{onReady:function(){if(ytWant){try{ytP.playVideo()}catch(e){}}}}});
-}
-document.getElementById('open').addEventListener('click',function(){ytWant=true;if(ytP&&ytP.playVideo){try{ytP.playVideo()}catch(e){}}});
-</script>
-<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>

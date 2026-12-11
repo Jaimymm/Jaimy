@@ -105,9 +105,9 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .ph{position:relative;margin:0 auto 26px;width:min(300px,78%)}
 .ph img{display:block;width:100%;height:auto;aspect-ratio:560/789;object-fit:cover;border-radius:150px 150px 22px 22px;border:5px solid #fffdf9;outline:1.5px solid var(--gold);outline-offset:4px;box-shadow:0 16px 34px rgba(110,90,55,.25)}
 .ph figcaption{margin-top:14px;font-style:italic;font-size:17px;color:var(--soft)}
-.song{margin:0 auto 24px;max-width:420px}
-.song-t{margin:0 0 10px;font-size:17px;color:var(--soft);font-style:italic}
-.am{display:block;width:100%;height:175px;border:0;border-radius:14px;overflow:hidden;background:transparent;box-shadow:0 10px 24px rgba(110,90,55,.18)}
+.snd{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,249,.92);color:#8a6a36;font-size:22px;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(110,90,55,.22);cursor:pointer}
+.snd.on{display:flex}.snd.off{opacity:.6;text-decoration:line-through}
+.snd:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .name{font-family:"Pinyon Script",cursive;font-size:clamp(46px,12vw,68px);line-height:1.1;color:var(--gold);margin:0}
 .q{margin:6px 0 0;font-weight:600;font-size:clamp(36px,9vw,54px);line-height:1.08;text-wrap:balance}
 .msg{margin:22px auto 0;max-width:420px;font-style:italic;font-size:clamp(19px,4.6vw,22px);color:#4a3d2c}
@@ -127,10 +127,6 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
   <img src="nthabi-photo.jpg" alt="Rethabile and Nthabi in their graduation gowns, laughing at a phone together" width="560" height="789">
   <figcaption>Graduation day — still laughing at the same things</figcaption>
  </figure>
- <div class="song">
-  <p class="song-t">♪ Our song · RAYE — <i>Where Is My Husband!</i></p>
-  <iframe class="am" title="RAYE — Where Is My Husband! on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/za/album/where-is-my-husband/1838737596?i=1838737598&amp;theme=light" loading="lazy"></iframe>
- </div>
  <div id="ask">
   <p class="name" id="nm">Nthabi,</p>
   <h1 class="q">Will you be my bridesmaid?</h1>
@@ -153,6 +149,8 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 </section>
 </main>
 
+<audio id="bg" src="note.mp3" loop preload="auto"></audio>
+<button class="snd" id="snd" aria-label="Turn music off">♪</button>
 <canvas id="petals" class="scene" aria-hidden="true"></canvas>
 
 <script>
@@ -194,6 +192,16 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
     if(p.y>innerHeight+20&&t-t0<6000){p.y=-20;p.x=Math.random()*innerWidth}}
    if(P.some(p=>p.y<innerHeight+20))requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
  }
+}
+</script>
+
+<script>
+{
+ const a=document.getElementById('bg'),b=document.getElementById('snd');
+ const fade=()=>{a.volume=0;let v=0;const i=setInterval(()=>{v=Math.min(.8,v+.05);try{a.volume=v}catch(e){} if(v>=.8)clearInterval(i)},120)};
+ document.getElementById('open').addEventListener('click',()=>{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});fade();b.classList.add('on')});
+ b.addEventListener('click',()=>{if(a.paused){a.play().catch(()=>{});b.classList.remove('off');b.setAttribute('aria-label','Turn music off')}else{a.pause();b.classList.add('off');b.setAttribute('aria-label','Turn music on')}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(!b.classList.contains('off')&&b.classList.contains('on'))a.play().catch(()=>{})});
 }
 </script>
 </body>

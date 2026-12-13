@@ -111,7 +111,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .meta{margin:20px 0 0;letter-spacing:.08em;font-size:17px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;border:0;border-radius:999px;font:italic 600 22px "Cormorant Garamond",serif;color:#3b2f20;background:linear-gradient(90deg,#c9b083,#e6d6ac);box-shadow:0 10px 26px rgba(185,154,104,.4);cursor:pointer;text-decoration:none}
-.btn.ghost{background:#faf6ef;border:1px solid var(--line);box-shadow:none;font-weight:500;transition:transform .35s ease}
+.btn.ghost{transition:left .25s ease,top .25s ease,transform .25s ease;background:#faf6ef;border:1px solid var(--line);box-shadow:none;font-weight:500}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .again{margin-top:22px;min-height:44px;padding:8px 18px;border:0;background:none;font:italic 19px "Cormorant Garamond",serif;color:var(--soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .again:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
@@ -130,8 +130,8 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
   <p class="msg">From the day we met in varsity back in 2021, we just clicked — the same weird sense of humour, the same inside jokes nobody else gets, and more laughing-until-we-cry moments than I can count. Five years later, you're still the one I want next to me when life gets big. I can't think of anyone I'd rather have laughing with me (and fixing my makeup) on the biggest day of my life.</p>
   <p class="meta">27 · 03 · 2027 &nbsp;·&nbsp; MOKOPANE</p>
   <div class="acts">
-   <button class="btn" id="yes">Yes, of course!</button>
-   <button class="btn" id="think">Absolutely!</button>
+   <button class="btn" id="yes">Yes</button>
+   <button class="btn ghost" id="think">No</button>
   </div>
   <p class="sign">Love, Rethabile</p>
  </div>
@@ -158,17 +158,32 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  document.getElementById('open').addEventListener('click',()=>{env.classList.add('gone');card.classList.add('show');document.getElementById('yes').focus({preventScroll:true})});
 
  const think=document.getElementById('think');let n=0;
- const lines=['Absolutely!'];
- think.addEventListener('click',()=>sayYes());
+ const lines=['No','Nope 🙃','Try again 😂','Not an option!','Just press Yes 💛','Nice try 😂'];
+ const home=think.parentNode;let last=0;
+ const flee=e=>{if(e){e.preventDefault();e.stopPropagation()}
+  const now=Date.now();if(now-last<300)return;last=now;
+  if(think.parentNode!==document.body)document.body.appendChild(think);
+  n++;think.textContent=lines[n%lines.length];
+  const r=think.getBoundingClientRect(),pad=16;
+  const maxX=innerWidth-r.width-pad,maxY=innerHeight-r.height-pad;
+  let x,y,tries=0;
+  do{x=pad+Math.random()*(maxX-pad);y=pad+Math.random()*(maxY-pad);tries++}
+  while(tries<20&&Math.hypot(x-r.left,y-r.top)<140);
+  think.style.position='fixed';think.style.left=x+'px';think.style.top=y+'px';think.style.zIndex=40;
+  think.style.transform='rotate('+(Math.random()*16-8)+'deg)';};
+ think.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee()});
+ think.addEventListener('pointerdown',flee);
+ think.addEventListener('touchstart',flee,{passive:false});
+ think.addEventListener('click',flee);
 
  const msg="Yes! I'd love to be your bridesmaid, Rethabile 💛 — Nthabi";
  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
 
- function sayYes(){document.getElementById('ask').hidden=true;document.getElementById('thanks').hidden=false;petals()}
+ function sayYes(){think.style.display='none';document.getElementById('ask').hidden=true;document.getElementById('thanks').hidden=false;petals()}
  document.getElementById('yes').addEventListener('click',sayYes);
  document.getElementById('again').addEventListener('click',()=>{
   card.classList.remove('show');document.getElementById('ask').hidden=false;document.getElementById('thanks').hidden=true;
-  n=0;think.textContent=lines[0];think.style.transform='';
+  n=0;think.textContent=lines[0];think.style.cssText='';home.appendChild(think);
   env.classList.remove('gone');window.scrollTo(0,0);document.getElementById('open').focus({preventScroll:true});
  });
 

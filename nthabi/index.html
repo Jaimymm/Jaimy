@@ -105,9 +105,6 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .ph{position:relative;margin:0 auto 26px;width:min(300px,78%)}
 .ph img{display:block;width:100%;height:auto;aspect-ratio:560/789;object-fit:cover;border-radius:150px 150px 22px 22px;border:5px solid #fffdf9;outline:1.5px solid var(--gold);outline-offset:4px;box-shadow:0 16px 34px rgba(110,90,55,.25)}
 .ph figcaption{margin-top:14px;font-style:italic;font-size:17px;color:var(--soft)}
-.snd{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,249,.92);color:#8a6a36;font-size:22px;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(110,90,55,.22);cursor:pointer}
-.snd.on{display:flex}.snd.off{opacity:.6;text-decoration:line-through}
-.snd:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .name{font-family:"Pinyon Script",cursive;font-size:clamp(46px,12vw,68px);line-height:1.1;color:var(--gold);margin:0}
 .q{margin:6px 0 0;font-weight:600;font-size:clamp(36px,9vw,54px);line-height:1.08;text-wrap:balance}
 .msg{margin:22px auto 0;max-width:420px;font-style:italic;font-size:clamp(19px,4.6vw,22px);color:#4a3d2c}
@@ -149,8 +146,6 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 </section>
 </main>
 
-<audio id="bg" src="note.mp3" loop preload="auto"></audio>
-<button class="snd" id="snd" aria-label="Turn music off">♪</button>
 <canvas id="petals" class="scene" aria-hidden="true"></canvas>
 
 <script>
@@ -195,14 +190,5 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 }
 </script>
 
-<script>
-{
- const a=document.getElementById('bg'),b=document.getElementById('snd');
- const fade=()=>{a.volume=0;let v=0;const i=setInterval(()=>{v=Math.min(.8,v+.05);try{a.volume=v}catch(e){} if(v>=.8)clearInterval(i)},120)};
- document.getElementById('open').addEventListener('click',()=>{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});fade();b.classList.add('on')});
- b.addEventListener('click',()=>{if(a.paused){a.play().catch(()=>{});b.classList.remove('off');b.setAttribute('aria-label','Turn music off')}else{a.pause();b.classList.add('off');b.setAttribute('aria-label','Turn music on')}});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(!b.classList.contains('off')&&b.classList.contains('on'))a.play().catch(()=>{})});
-}
-</script>
 </body>
 </html>

@@ -80,15 +80,21 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 <div class="env" id="env">
  <p class="to" id="to">A little note for Sean</p>
  <button id="open" aria-label="Open the envelope">
-  <svg viewBox="0 0 400 270">
-   <rect x="4" y="4" width="392" height="262" rx="10" fill="#fbf7f0" stroke="#e3d6bf"/>
-   <path d="M4 266 L200 140 L396 266" fill="#f4ecdf" stroke="#e3d6bf"/>
-   <path d="M4 14 L200 160 L396 14 L396 6 Q396 4 394 4 L6 4 Q4 4 4 6Z" fill="#f1e8d9" stroke="#e0d2b9"/>
-   <use href="#sprig" transform="translate(22 120) scale(.62)"/>
-   <use href="#sprig" transform="translate(378 120) scale(-.62 .62)"/>
-   <circle cx="200" cy="160" r="34" fill="url(#wax)"/>
-   <circle cx="200" cy="160" r="26" fill="none" stroke="#e8d3a3" stroke-width="1.2" opacity=".8"/>
-   <text x="200" y="171" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="#fbf1dc">M</text>
+  <svg viewBox="0 0 500 760" class="nenv">
+   <defs>
+    <radialGradient id="nwax" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#2f4466"/><stop offset=".6" stop-color="#1b2a44"/><stop offset="1" stop-color="#0f1a2c"/></radialGradient>
+    <linearGradient id="npaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3a66"/><stop offset="1" stop-color="#132848"/></linearGradient>
+    <linearGradient id="nflap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#244476"/><stop offset="1" stop-color="#17305a"/></linearGradient>
+   </defs>
+   <rect class="nb" x="0" y="0" width="500" height="760" rx="14" fill="url(#npaper)"/>
+   <path class="nb" d="M500 0 L250 380 L500 760Z" fill="#16305a" opacity=".9"/>
+   <g id="flapL"><path class="nb" d="M0 0 L250 380 L0 760 Z" fill="url(#nflap)"/></g>
+   <text class="nt" x="402" y="380" fill="#d9c08a" font-weight="700" font-size="24" letter-spacing="10" text-anchor="middle" transform="rotate(90 402 380)">FROM MARTIN</text>
+   <g id="sealG"><g transform="translate(250 380)">
+    <circle r="62" fill="url(#nwax)"/>
+    <circle r="48" fill="none" stroke="#c9a660" stroke-width="2" opacity=".85"/>
+    <text class="nt" y="16" text-anchor="middle" font-weight="700" font-size="46" fill="#d9c08a">M</text>
+   </g></g>
   </svg>
  </button>
  <p class="hint">Tap the seal to open</p>
@@ -120,15 +126,44 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 <section class="card" id="card" aria-live="polite">
  <svg class="f f1" viewBox="0 0 110 210" aria-hidden="true"><use href="#sprig"/></svg>
  <svg class="f f2" viewBox="0 0 110 210" aria-hidden="true"><use href="#sprig"/></svg>
- <figure class="ph">
-  <img src="sean-photo.jpg" alt="Martin and Sean grinning and shaking hands" width="560" height="789">
-  <figcaption>Since primary school — still the same two</figcaption>
- </figure>
+<div class="poster" id="poster"><div class="pin" id="pin">
+  <div class="pn">SEAN</div><div class="prule"></div>
+  <div class="pl">IT'S GOING TO BE LEGENDARY.</div>
+  <div class="pw">WILL YOU BE MY</div>
+  <h1 class="pg" aria-label="Will you be my groomsman?"><span>G</span><span>R</span><span>O</span><span>O</span><span>M</span><span>S</span><span>M</span><span>A</span><span>N</span><span>?</span></h1>
+  <div class="pd">27 · 03 · 2027 · MOKOPANE</div>
+  <div class="man m1">
+   <svg viewBox="0 0 330 760" aria-hidden="true">
+    <path d="M70 250 Q165 205 260 250 L300 330 L292 560 L240 560 L240 760 L178 760 L170 600 L160 600 L152 760 L90 760 L90 560 L38 560 L30 330 Z" fill="#111317"/>
+    <path d="M128 236 L165 330 L202 236 L190 228 L165 290 L140 228Z" fill="#fbfaf6"/>
+    <path d="M150 300 L165 560 L180 300 L165 280Z" fill="#fbfaf6"/>
+    <path d="M118 238 L165 420 L110 330 L96 250Z" fill="#1d2026"/>
+    <path d="M212 238 L165 420 L220 330 L234 250Z" fill="#1d2026"/>
+    <path d="M140 262 L165 270 L190 262 L190 286 L165 278 L140 286Z" fill="#0b0c0e"/><circle cx="165" cy="274" r="6" fill="#0b0c0e"/>
+    <circle cx="165" cy="350" r="4" fill="#222"/><circle cx="165" cy="380" r="4" fill="#222"/>
+    <path d="M30 330 L38 560 L70 560 L76 345Z" fill="#0c0d10"/><path d="M300 330 L292 560 L260 560 L254 345Z" fill="#0c0d10"/>
+    <ellipse cx="54" cy="566" rx="22" ry="14" fill="#5a3b28"/><ellipse cx="276" cy="566" rx="22" ry="14" fill="#5a3b28"/>
+    <ellipse cx="122" cy="756" rx="46" ry="14" fill="#060708"/><ellipse cx="208" cy="756" rx="46" ry="14" fill="#060708"/>
+   </svg>
+   <img class="hd h1" src="head-a.png" alt="">
+  </div>
+  <div class="man m2">
+   <svg viewBox="0 0 330 760" aria-hidden="true">
+    <path d="M62 250 Q165 200 268 250 L308 330 L300 560 L246 560 L246 760 L180 760 L170 600 L160 600 L150 760 L84 760 L84 560 L30 560 L22 330 Z" fill="#1c2e4c"/>
+    <path d="M126 236 L165 330 L204 236 L190 228 L165 290 L140 228Z" fill="#f4f1ea"/>
+    <path d="M112 238 L165 440 L104 330 L90 252Z" fill="#24395c"/><path d="M218 238 L165 440 L226 330 L240 252Z" fill="#24395c"/>
+    <path d="M154 262 L176 262 L170 282 L182 420 L165 446 L148 420 L160 282Z" fill="#c9a24a"/><path d="M154 262 L176 262 L170 282 L160 282Z" fill="#a8842f"/>
+    <circle cx="165" cy="470" r="4" fill="#0f1a2c"/><circle cx="165" cy="505" r="4" fill="#0f1a2c"/>
+    <path d="M200 300 L232 296 L230 308 L202 312Z" fill="#f4f1ea"/>
+    <path d="M22 330 L30 560 L62 560 L70 345Z" fill="#16253e"/><path d="M308 330 L300 560 L268 560 L262 345Z" fill="#16253e"/>
+    <ellipse cx="46" cy="566" rx="22" ry="14" fill="#4a2f1f"/><ellipse cx="284" cy="566" rx="22" ry="14" fill="#4a2f1f"/>
+    <ellipse cx="118" cy="756" rx="46" ry="14" fill="#2a1a10"/><ellipse cx="212" cy="756" rx="46" ry="14" fill="#2a1a10"/>
+   </svg>
+   <img class="hd h2" src="head-b.png" alt="">
+  </div>
+ </div></div>
  <div id="ask">
-  <p class="name" id="nm">Sean,</p>
-  <h1 class="q">Will you be my groomsman?</h1>
   <p class="msg">We've been friends since primary school — that's more than twenty years of growing up side by side, from the playground to now. You've seen every version of me, and you've been there for all of it. There's no way I'm standing up there without my brother next to me when I marry Rethabile.</p>
-  <p class="meta">27 · 03 · 2027 &nbsp;·&nbsp; MOKOPANE</p>
   <div class="acts">
    <button class="btn" id="yes">Yes</button>
    <button class="btn ghost" id="think">No</button>
@@ -146,6 +181,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 </section>
 </main>
 
+<div id="suit" aria-hidden="true"><div id="typed"></div></div>
 <canvas id="petals" class="scene" aria-hidden="true"></canvas>
 
 <script>
@@ -155,7 +191,21 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  if(who&&0){document.getElementById('nm').textContent=who+',';document.getElementById('to').textContent='A little note for '+who;}
 
  const env=document.getElementById('env'),card=document.getElementById('card');
- document.getElementById('open').addEventListener('click',()=>{env.classList.add('gone');card.classList.add('show');document.getElementById('yes').focus({preventScroll:true})});
+ const poster=document.getElementById('poster'),pin=document.getElementById('pin'),suit=document.getElementById('suit'),typed=document.getElementById('typed');
+ const fit=()=>{pin.style.transform='scale('+(poster.clientWidth/720)+')'};addEventListener('resize',fit);
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const LINE="It's time to suit up…";let busy=false;
+ const showCard=()=>{env.classList.add('gone');card.classList.add('show');fit();requestAnimationFrame(()=>requestAnimationFrame(()=>poster.classList.add('play')))};
+ document.getElementById('open').addEventListener('click',()=>{
+  if(busy)return;busy=true;
+  if(RM){showCard();busy=false;return}
+  env.classList.add('opening');
+  setTimeout(()=>{suit.classList.add('on');requestAnimationFrame(()=>suit.classList.add('vis'));
+   let k=0;typed.innerHTML='<i></i>';
+   const iv=setInterval(()=>{k++;typed.innerHTML=LINE.slice(0,k)+'<i></i>';if(k>=LINE.length){clearInterval(iv);
+     setTimeout(()=>{showCard();suit.classList.remove('vis');setTimeout(()=>{suit.classList.remove('on');busy=false},450)},1100)}},85);
+  },750);
+ });
 
  const think=document.getElementById('think');let n=0;
  const lines=['No','Nope 🙃','Try again 😂','Not an option!','Just press Yes 💛','Nice try 😂'];
@@ -184,7 +234,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  document.getElementById('again').addEventListener('click',()=>{
   card.classList.remove('show');document.getElementById('ask').hidden=false;document.getElementById('thanks').hidden=true;
   n=0;think.textContent=lines[0];think.style.cssText='';home.appendChild(think);
-  env.classList.remove('gone');window.scrollTo(0,0);document.getElementById('open').focus({preventScroll:true});
+  env.classList.remove('gone','opening');poster.classList.remove('play');window.scrollTo(0,0);document.getElementById('open').focus({preventScroll:true});
  });
 
  function petals(){
@@ -212,10 +262,6 @@ use[href="#sprig"],.card svg.f{display:none}
 .scene use[href="#veins"]{opacity:.35}
 .env p.to{color:#e6d3a3;font-family:Cinzel,serif;letter-spacing:.04em;font-size:clamp(18px,4.6vw,22px)}
 .env .hint{color:#b9ad98}
-.env svg rect{fill:#1e2835;stroke:#3a4656}
-.env svg path:nth-of-type(1){fill:#18212c;stroke:#3a4656}
-.env svg path:nth-of-type(2){fill:#243040;stroke:#46536a}
-.env svg text{font-family:Cinzel,serif!important;font-size:28px}
 .card{background:rgba(17,24,33,.94);border:1px solid rgba(201,166,96,.45);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,166,96,.22);border-radius:22px;pointer-events:none}
 .name{font-family:Cinzel,serif;font-weight:600;letter-spacing:.06em;font-size:clamp(30px,8vw,42px);color:#c9a660}
@@ -229,6 +275,44 @@ use[href="#sprig"],.card svg.f{display:none}
 .ph img{border-radius:14px!important;border-color:#1e2835;outline-color:#c9a660}
 .ph figcaption{color:#b9ad98}
 .btn:focus-visible,.again:focus-visible{outline-color:#e6d3a3}
+</style>
+<style>
+.env{width:min(300px,72vw)}
+.env svg.nenv{filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
+.nt{font-family:Cinzel,serif}
+#sealG,#flapL{transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .6s ease}
+#sealG{transform-box:fill-box;transform-origin:center}
+.env.opening #sealG{transform:translateY(-240px) rotate(-25deg) scale(.7);opacity:0}
+.env.opening #flapL{transform:translateX(-260px);opacity:.2}
+.env.opening{transform:scale(1.08)}
+#suit{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#f6f1e7;opacity:0;transition:opacity .4s ease}
+#suit.on{display:flex}#suit.vis{opacity:1}
+#typed{font:italic 500 clamp(34px,9vw,52px) "Cormorant Garamond",serif;color:#1b2738}
+#typed i{display:inline-block;width:3px;height:.9em;background:#1b2738;margin-left:4px;vertical-align:-.1em;animation:blinkc .9s steps(1) infinite}
+@keyframes blinkc{50%{opacity:0}}
+.poster{position:relative;width:100%;aspect-ratio:720/1100;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#f8f4ec,#ece3d2);margin:0 0 26px;box-shadow:inset 0 0 0 1px rgba(201,166,96,.4)}
+.pin{position:absolute;left:0;top:0;width:720px;height:1100px;transform-origin:0 0;text-align:left}
+.pn{position:absolute;left:56px;top:56px;font:700 92px Cinzel,serif;letter-spacing:.18em;color:#16233a;opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.prule{position:absolute;left:62px;top:212px;height:3px;width:0;background:#b48f52;transition:width .7s ease .4s}
+.pl{position:absolute;left:62px;top:168px;font:500 22px Cinzel,serif;letter-spacing:.22em;color:#6b6252;opacity:0;transition:opacity .6s ease .6s}
+.pw{position:absolute;right:56px;top:262px;font:500 26px Cinzel,serif;letter-spacing:.3em;color:#6b6252;opacity:0;transition:opacity .5s ease 1.3s}
+.pg{position:absolute;right:52px;top:298px;margin:0;font:700 58px Cinzel,serif;letter-spacing:.14em;color:#16233a;white-space:nowrap}
+.pg span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(-14px);transition:all .45s ease}
+.pd{position:absolute;right:58px;top:384px;font:500 20px Cinzel,serif;letter-spacing:.26em;color:#8a6a36;opacity:0;transition:opacity .6s ease 3.4s}
+.man{position:absolute;bottom:-8px;width:330px;height:760px;scale:.82;transform-origin:50% 100%;transform:translateY(720px);transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+.man svg{position:absolute;inset:0;width:330px;height:760px}
+.m1{left:48px;transition-delay:.9s}.m2{left:342px;transition-delay:1.15s}
+.hd{position:absolute;left:50%;transform-origin:50% 90%}
+.h1{width:190px;top:-5px;margin-left:-95px}.h2{width:196px;top:-28px;margin-left:-98px}
+.poster.play .pn{opacity:1;transform:none;letter-spacing:.18em}
+.poster.play .prule{width:230px}
+.poster.play .pl,.poster.play .pw,.poster.play .pd{opacity:1}
+.poster.play .pg span{opacity:1;filter:none;transform:none}
+.poster.play .man{transform:none}
+.poster.play .h1{animation:bob 1.5s ease-in-out 2.2s infinite}
+.poster.play .h2{animation:bob 1.5s ease-in-out 2.2s infinite reverse}
+.poster.play .pg span:nth-child(1){transition-delay:2.02s}.poster.play .pg span:nth-child(2){transition-delay:2.50s}.poster.play .pg span:nth-child(3){transition-delay:2.98s}.poster.play .pg span:nth-child(4){transition-delay:1.70s}.poster.play .pg span:nth-child(5){transition-delay:2.82s}.poster.play .pg span:nth-child(6){transition-delay:2.18s}.poster.play .pg span:nth-child(7){transition-delay:3.14s}.poster.play .pg span:nth-child(8){transition-delay:1.86s}.poster.play .pg span:nth-child(9){transition-delay:2.66s}.poster.play .pg span:nth-child(10){transition-delay:2.34s}
+@keyframes bob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 </style>
 </body>
 </html>

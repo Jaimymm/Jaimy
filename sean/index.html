@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tender, playful-elegant — a bride asking her closest friends.
    IDEA: a sealed keepsake envelope on cream marble that opens into the question.
@@ -192,7 +192,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
   const c=document.getElementById('petals'),x=c.getContext('2d');
   const fit=()=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
   fit();addEventListener('resize',fit);
-  const cols=['#e9d8b4','#c9a660','#f8f2e6','#d9c49a','#efe3cd'];
+  const cols=['#c9a660','#e6d3a3','#8a6a36','#f3e7c9','#b48f52'];
   const P=Array.from({length:90},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight,r:4+Math.random()*7,v:1+Math.random()*2.2,a:Math.random()*6.28,s:.02+Math.random()*.04,c:cols[Math.random()*cols.length|0]}));
   const t0=performance.now();
   (function f(t){x.clearRect(0,0,innerWidth,innerHeight);
@@ -205,5 +205,30 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 }
 </script>
 
+<style>
+/* Groomsman theme: deep navy & charcoal, antique gold, no florals */
+body{color:#efe6d6;background:radial-gradient(120% 80% at 20% 0,#1f2b3a 0,transparent 60%),radial-gradient(90% 70% at 85% 100%,#0e141c 0,transparent 65%),linear-gradient(160deg,#18212d,#0f151d 60%,#1a2330) fixed}
+use[href="#sprig"],.card svg.f{display:none}
+.scene use[href="#veins"]{opacity:.35}
+.env p.to{color:#e6d3a3;font-family:Cinzel,serif;letter-spacing:.04em;font-size:clamp(18px,4.6vw,22px)}
+.env .hint{color:#b9ad98}
+.env svg rect{fill:#1e2835;stroke:#3a4656}
+.env svg path:nth-of-type(1){fill:#18212c;stroke:#3a4656}
+.env svg path:nth-of-type(2){fill:#243040;stroke:#46536a}
+.env svg text{font-family:Cinzel,serif!important;font-size:28px}
+.card{background:rgba(17,24,33,.94);border:1px solid rgba(201,166,96,.45);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,166,96,.22);border-radius:22px;pointer-events:none}
+.name{font-family:Cinzel,serif;font-weight:600;letter-spacing:.06em;font-size:clamp(30px,8vw,42px);color:#c9a660}
+.q{font-family:Cinzel,serif;font-weight:700;letter-spacing:.01em;color:#f4ede0;font-size:clamp(28px,7.4vw,42px)}
+.msg{color:#d8cdbb}
+.meta{color:#a99d88}
+.sign{font-family:Cinzel,serif;font-size:24px;letter-spacing:.04em;color:#c9a660}
+.btn{color:#141b24;background:linear-gradient(90deg,#b48f52,#e1c98f);font-family:Cinzel,serif;font-style:normal;font-size:19px;letter-spacing:.04em}
+.btn.ghost{background:#1c2633;color:#e6d3a3;border:1px solid #46536a}
+.again{color:#b9ad98}
+.ph img{border-radius:14px!important;border-color:#1e2835;outline-color:#c9a660}
+.ph figcaption{color:#b9ad98}
+.btn:focus-visible,.again:focus-visible{outline-color:#e6d3a3}
+</style>
 </body>
 </html>

@@ -56,16 +56,15 @@ button{font:inherit}
 .btn{min-width:130px;min-height:58px;padding:10px 28px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:24px;letter-spacing:.08em;color:#f8f4ec;background:#16233a;box-shadow:0 10px 24px rgba(22,35,58,.25)}
 .btn.no{background:transparent;color:#16233a;border:2px solid #16233a;box-shadow:none;transition:left .25s ease,top .25s ease,transform .25s ease}
 .btn:focus-visible{outline:3px solid #b48f52;outline-offset:3px}
-.man{position:absolute;bottom:-8px;width:330px;height:760px;scale:.86;transform-origin:50% 100%;transform:translateY(760px);transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
-.man svg{position:absolute;inset:0;width:330px;height:760px}
-.m1{left:40px;transition-delay:.9s}.m2{left:350px;transition-delay:1.15s}
+.duo{position:absolute;left:20px;bottom:-6px;width:680px;height:760px;scale:.8;transform-origin:50% 100%;transform:translateY(900px);transition:transform 1s cubic-bezier(.34,1.45,.64,1) .9s}
+.duo svg{position:absolute;inset:0;width:680px;height:760px}
 .hd{position:absolute;left:50%;transform-origin:50% 90%}
-.h1{width:190px;top:-5px;margin-left:-95px}.h2{width:196px;top:-28px;margin-left:-98px}
+.hd{left:auto}.h1{width:186px;top:-78px;left:129px}.h2{width:192px;top:-118px;left:362px}
 #s3.play .pn{opacity:1;transform:none}
 #s3.play .prule{width:240px}
 #s3.play .pl,#s3.play .pw,#s3.play .pd{opacity:1}
 #s3.play .pg span{opacity:1;filter:none;transform:none}
-#s3.play .man{transform:none}
+#s3.play .duo{transform:none}
 #s3.play .acts{opacity:1;transform:none}
 #s3.play .h1{animation:bob 1.5s ease-in-out 2.2s infinite}
 #s3.play .h2{animation:bob 1.5s ease-in-out 2.2s infinite reverse}
@@ -121,36 +120,58 @@ button{font:inherit}
   <div class="pd">27 · 03 · 2027 · MOKOPANE</div>
   <div class="acts" id="acts"><button class="btn" id="yes">YES</button><button class="btn no" id="no">NO</button></div>
   <div class="yes-msg" id="yesmsg"><b>LET'S GO! 🤝</b><a id="wa" href="#">Tell Martin on WhatsApp</a></div>
-  <div class="man m1">
-   <svg viewBox="0 0 330 760" aria-hidden="true">
-    <path d="M70 250 Q165 205 260 250 L300 330 L292 560 L240 560 L240 760 L178 760 L170 600 L160 600 L152 760 L90 760 L90 560 L38 560 L30 330 Z" fill="#111317"/>
-    <path d="M128 236 L165 330 L202 236 L190 228 L165 290 L140 228Z" fill="#fbfaf6"/>
-    <path d="M150 300 L165 560 L180 300 L165 280Z" fill="#fbfaf6"/>
-    <path d="M118 238 L165 420 L110 330 L96 250Z" fill="#1d2026"/>
-    <path d="M212 238 L165 420 L220 330 L234 250Z" fill="#1d2026"/>
-    <path d="M140 262 L165 270 L190 262 L190 286 L165 278 L140 286Z" fill="#0b0c0e"/><circle cx="165" cy="274" r="6" fill="#0b0c0e"/>
-    <circle cx="165" cy="350" r="4" fill="#222"/><circle cx="165" cy="380" r="4" fill="#222"/>
-    <path d="M30 330 L38 560 L70 560 L76 345Z" fill="#0c0d10"/><path d="M300 330 L292 560 L260 560 L254 345Z" fill="#0c0d10"/>
-    <ellipse cx="54" cy="566" rx="22" ry="14" fill="#5a3b28"/><ellipse cx="276" cy="566" rx="22" ry="14" fill="#5a3b28"/>
-    <ellipse cx="122" cy="756" rx="46" ry="14" fill="#060708"/><ellipse cx="208" cy="756" rx="46" ry="14" fill="#060708"/>
-   </svg>
+  <div class="duo">
+   <svg viewBox="0 0 680 760" aria-hidden="true">
+<path d="M366 450 L550 450 L542 724 L470 724 L462 520 L454 520 L446 724 L374 724 Z" fill="#131519" stroke="#0a0b0d" stroke-width="2.5"/>
+<path d="M410 470 L408 722 M506 470 L508 722" stroke="#2a2e36" stroke-width="3" opacity=".6"/>
+<ellipse cx="408" cy="730" rx="48" ry="15" fill="#0a0a0c"/><ellipse cx="508" cy="730" rx="48" ry="15" fill="#0a0a0c"/>
+<ellipse cx="400" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/><ellipse cx="500" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/>
+<path d="M346 196 Q340 172 392 158 L420 148 L496 148 L524 158 Q576 172 570 196 L562 478 Q458 492 354 478 Z" fill="#16181d" stroke="#0a0b0d" stroke-width="2.5"/>
+<path d="M488 200 L562 210 L562 478 Q518 486 478 488 Z" fill="#000000" opacity=".55"/>
+<path d="M420 148 L458 330 L496 148 Z" fill="#ffffff"/>
+<path d="M420 148 L438 175 L458 160 L478 175 L496 148 Z" fill="#e9e6df"/>
+<path d="M420 148 L392 168 L408 230 L388 246 L454 338 L450 300 Z" fill="#24272e" stroke="#30343c" stroke-width="2"/>
+<path d="M496 148 L524 168 L508 230 L528 246 L462 338 L466 300 Z" fill="#24272e" stroke="#30343c" stroke-width="2"/>
+<path d="M510 262 L546 258 L548 268 L512 272Z" fill="#c9a660"/>
+<path d="M514 262 l8 -10 l8 9 l8 -9 l8 8" fill="#c9a660"/>
+<circle cx="458" cy="368" r="5" fill="#2c2f36"/>
+<circle cx="458" cy="406" r="5" fill="#2c2f36"/>
+<path d="M372 398 L418 396" stroke="#000000" stroke-width="3" opacity=".7"/>
+<path d="M449 162 L467 162 L464 180 L472 318 L458 340 L444 318 L452 180Z" fill="#0b0c0e"/>
+<path d="M449 162 L467 162 L464 180 L452 180Z" fill="#000" opacity=".5"/>
+<path d="M566 192 Q600 198 600 262 L596 452 L562 452 L560 262 Z" fill="#16181d" stroke="#0a0b0d" stroke-width="2.5"/>
+<rect x="562" y="446" width="34" height="10" rx="3" fill="#ffffff"/>
+<ellipse cx="579" cy="474" rx="19" ry="24" fill="#5b3a26"/>
+<path d="M572 470 q7 10 14 0" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+<path d="M130 450 L314 450 L306 724 L234 724 L226 520 L218 520 L210 724 L138 724 Z" fill="#efeae0" stroke="#b9ae98" stroke-width="2.5"/>
+<path d="M174 470 L172 722 M270 470 L272 722" stroke="#cfc7b6" stroke-width="3" opacity=".6"/>
+<ellipse cx="172" cy="730" rx="48" ry="15" fill="#0e0f12"/><ellipse cx="272" cy="730" rx="48" ry="15" fill="#0e0f12"/>
+<ellipse cx="164" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/><ellipse cx="264" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/>
+<path d="M110 196 Q104 172 156 158 L184 148 L260 148 L288 158 Q340 172 334 196 L326 478 Q222 492 118 478 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<path d="M252 200 L326 210 L326 478 Q282 486 242 488 Z" fill="#d6cdbb" opacity=".55"/>
+<path d="M184 148 L222 330 L260 148 Z" fill="#ffffff"/>
+<path d="M184 148 L202 175 L222 160 L242 175 L260 148 Z" fill="#e9e6df"/>
+<path d="M184 148 L156 168 L172 230 L152 246 L218 338 L214 300 Z" fill="#fbf9f4" stroke="#d3cbbb" stroke-width="2"/>
+<path d="M260 148 L288 168 L272 230 L292 246 L226 338 L230 300 Z" fill="#fbf9f4" stroke="#d3cbbb" stroke-width="2"/>
+<path d="M274 262 L310 258 L312 268 L276 272Z" fill="#111"/>
+<path d="M278 262 l8 -10 l8 9 l8 -9 l8 8" fill="#111"/>
+<circle cx="222" cy="368" r="5" fill="#1a1a1a"/>
+<circle cx="222" cy="406" r="5" fill="#1a1a1a"/>
+<path d="M136 398 L182 396" stroke="#d6cdbb" stroke-width="3" opacity=".7"/>
+<path d="M196 160 L220 170 L196 182 Z M248 160 L224 170 L248 182 Z" fill="#0b0c0e"/>
+<rect x="216" y="164" width="12" height="12" rx="3" fill="#000"/>
+<path d="M114 192 Q80 198 80 262 L84 452 L118 452 L120 262 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<rect x="84" y="446" width="34" height="10" rx="3" fill="#ffffff"/>
+<ellipse cx="101" cy="474" rx="19" ry="24" fill="#5b3a26"/>
+<path d="M108 470 q-7 10 -14 0" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+<path d="M318 196 Q352 168 418 164 Q518 160 556 188 L544 210 Q514 188 418 192 Q356 196 328 228 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<rect x="542" y="186" width="12" height="28" rx="3" fill="#fff" stroke="#cfc6b4" transform="rotate(30 548 200)"/>
+<ellipse cx="562" cy="210" rx="21" ry="16" fill="#5b3a26" transform="rotate(30 562 210)"/>
+<path d="M552 218 q10 6 20 2 M556 210 q10 6 20 2" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+</svg>
    <img class="hd h1" src="head-a.png" alt="">
-  </div>
-  <div class="man m2">
-   <svg viewBox="0 0 330 760" aria-hidden="true">
-    <path d="M62 250 Q165 200 268 250 L308 330 L300 560 L246 560 L246 760 L180 760 L170 600 L160 600 L150 760 L84 760 L84 560 L30 560 L22 330 Z" fill="#1c2e4c"/>
-    <path d="M126 236 L165 330 L204 236 L190 228 L165 290 L140 228Z" fill="#f4f1ea"/>
-    <path d="M112 238 L165 440 L104 330 L90 252Z" fill="#24395c"/><path d="M218 238 L165 440 L226 330 L240 252Z" fill="#24395c"/>
-    <path d="M154 262 L176 262 L170 282 L182 420 L165 446 L148 420 L160 282Z" fill="#c9a24a"/><path d="M154 262 L176 262 L170 282 L160 282Z" fill="#a8842f"/>
-    <circle cx="165" cy="470" r="4" fill="#0f1a2c"/><circle cx="165" cy="505" r="4" fill="#0f1a2c"/>
-    <path d="M200 300 L232 296 L230 308 L202 312Z" fill="#f4f1ea"/>
-    <path d="M22 330 L30 560 L62 560 L70 345Z" fill="#16253e"/><path d="M308 330 L300 560 L268 560 L262 345Z" fill="#16253e"/>
-    <ellipse cx="46" cy="566" rx="22" ry="14" fill="#4a2f1f"/><ellipse cx="284" cy="566" rx="22" ry="14" fill="#4a2f1f"/>
-    <ellipse cx="118" cy="756" rx="46" ry="14" fill="#2a1a10"/><ellipse cx="212" cy="756" rx="46" ry="14" fill="#2a1a10"/>
-   </svg>
    <img class="hd h2" src="head-b.png" alt="">
   </div>
- </div>
 </section>
 
 <button class="ctl" id="rep" aria-label="Play again">↺</button>

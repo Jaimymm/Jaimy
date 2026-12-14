@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Cinzel:wght@500;700&family=Anton&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Groomsman ask for Sean: navy envelope -> "It's time to suit up…" -> cream poster with the two of them in suits */
 *{box-sizing:border-box}
@@ -36,55 +36,48 @@ button{font:inherit}
 .hint{margin-top:28px;color:#b9ad98;font:italic 500 20px "Cormorant Garamond",serif;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 /* 2. typed line */
-#s2{background:#0f1620;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#s2{background:#f6f1e7;opacity:0;pointer-events:none;transition:opacity .45s ease}
 #s2.on{opacity:1}
-#typed{font:italic 500 clamp(34px,9vw,58px) "Cormorant Garamond",serif;color:#f3ead7;text-align:center;padding:0 24px;font-style:normal;font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(26px,7vw,44px)}
-#typed i{display:inline-block;width:3px;height:.9em;background:#c9a660;margin-left:4px;vertical-align:-.1em;animation:bl .9s steps(1) infinite}
+#typed{font:italic 500 clamp(34px,9vw,58px) "Cormorant Garamond",serif;color:#1b2738}
+#typed i{display:inline-block;width:3px;height:.9em;background:#1b2738;margin-left:4px;vertical-align:-.1em;animation:bl .9s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-/* 3. draft card */
-#s3{background:radial-gradient(90% 60% at 50% 35%,#1d2a3a 0,#0b1017 80%);opacity:0;pointer-events:none;transition:opacity .5s ease;overflow:hidden}
+/* 3. poster */
+#s3{background:linear-gradient(180deg,#f8f4ec,#ece3d2);opacity:0;pointer-events:none;transition:opacity .5s ease;overflow:hidden}
 #s3.on{opacity:1;pointer-events:auto}
 #pin{position:absolute;left:50%;top:50%;width:720px;height:1280px;margin:-640px 0 0 -360px}
-.card{position:absolute;left:30px;top:30px;width:660px;height:1060px;background:#fbfaf7;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55);opacity:0;transform:scale(.9) rotate(-2deg);transition:all .6s cubic-bezier(.2,.8,.2,1)}
-.card::after{content:"";position:absolute;inset:18px;border:4px solid #b48f52;pointer-events:none;z-index:9}
-.shine{position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);z-index:8;pointer-events:none}
-.nm{position:absolute;left:48px;top:46px;font:400 160px/1 Anton,Impact,sans-serif;color:#0f1620;letter-spacing:.01em;opacity:0;transform:translateY(-30px);transition:all .6s ease .5s}
-.rd{position:absolute;right:46px;top:60px;text-align:right;font:600 32px/1.12 Oswald,"Arial Narrow",sans-serif;color:#b48f52;letter-spacing:.02em}
-.rd div{opacity:0;transform:translateX(20px);transition:all .4s ease}
-.num{position:absolute;left:18px;top:250px;font:400 470px/1 Anton,Impact,sans-serif;color:#16233a;-webkit-text-stroke:5px #c9a660;letter-spacing:-.02em;opacity:0;transform:translateX(-80px);transition:all .7s cubic-bezier(.2,.8,.2,1) .3s}
-.pl{position:absolute;left:170px;bottom:176px;width:470px;height:700px;transform:translateY(560px);transition:transform .9s cubic-bezier(.34,1.4,.64,1) .7s}
-.pl img{position:absolute;left:50%;top:-6px;width:228px;margin-left:-108px;transform-origin:50% 90%}
-.pl svg{position:absolute;left:10px;bottom:0;width:450px;height:423px}
-.band{position:absolute;left:0;right:0;bottom:0;height:190px;background:#0f1620;color:#fff;text-align:center;padding-top:24px;transform:translateY(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1) 1.4s;z-index:5}
-.band .wy{font:600 26px Oswald,sans-serif;letter-spacing:.3em;color:#c9a660}
-.band h1{margin:4px 0 0;font:400 76px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff}
-.band h1 span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(-10px);transition:all .4s ease}
-.band .dt{margin-top:10px;font:500 20px Oswald,sans-serif;letter-spacing:.3em;color:#9aa6b6;opacity:0;transition:opacity .5s ease 3s}
-.acts{position:absolute;left:0;right:0;top:1130px;display:flex;justify-content:center;gap:22px;opacity:0;transform:translateY(10px);transition:all .6s ease 3.3s}
-.btn{min-width:170px;min-height:72px;padding:10px 30px;border-radius:999px;border:0;cursor:pointer;font:400 34px Anton,Impact,sans-serif;letter-spacing:.08em;color:#0f1620;background:linear-gradient(90deg,#b48f52,#e6d3a3);box-shadow:0 12px 28px rgba(0,0,0,.35)}
-.btn.no{background:transparent;color:#e6d3a3;border:2px solid #c9a660;box-shadow:none;transition:left .25s ease,top .25s ease,transform .25s ease}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#s3.play .card{opacity:1;transform:none}
-#s3.play .nm{opacity:1;transform:none}
-#s3.play .rd div{opacity:1;transform:none}
-#s3.play .num{opacity:1;transform:none}
-#s3.play .pl{transform:none}
-#s3.play .band{transform:none}
-#s3.play .band h1 span{opacity:1;filter:none;transform:none}
-#s3.play .band .dt{opacity:1}
+.pn{position:absolute;left:56px;top:110px;font-weight:700;font-size:96px;letter-spacing:.18em;color:#16233a;opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.pl{position:absolute;left:62px;top:226px;font-weight:500;font-size:22px;letter-spacing:.22em;color:#6b6252;opacity:0;transition:opacity .6s ease .6s}
+.prule{position:absolute;left:62px;top:270px;height:3px;width:0;background:#b48f52;transition:width .7s ease .4s}
+.pw{position:absolute;right:56px;top:330px;font-weight:500;font-size:27px;letter-spacing:.3em;color:#6b6252;opacity:0;transition:opacity .5s ease 1.3s}
+.pg{position:absolute;right:50px;top:368px;margin:0;font-weight:700;font-size:62px;letter-spacing:.14em;color:#16233a;white-space:nowrap}
+.pg span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(-14px);transition:all .45s ease}
+.pd{position:absolute;right:58px;top:460px;font-weight:500;font-size:20px;letter-spacing:.26em;color:#8a6a36;opacity:0;transition:opacity .6s ease 3.2s}
+.acts{position:absolute;right:56px;top:516px;display:flex;gap:14px;opacity:0;transform:translateY(10px);transition:all .6s ease 3.6s}
+.btn{min-width:130px;min-height:58px;padding:10px 28px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:24px;letter-spacing:.08em;color:#f8f4ec;background:#16233a;box-shadow:0 10px 24px rgba(22,35,58,.25)}
+.btn.no{background:transparent;color:#16233a;border:2px solid #16233a;box-shadow:none;transition:left .25s ease,top .25s ease,transform .25s ease}
+.btn:focus-visible{outline:3px solid #b48f52;outline-offset:3px}
+.man{position:absolute;bottom:-8px;width:330px;height:760px;scale:.86;transform-origin:50% 100%;transform:translateY(760px);transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+.man svg{position:absolute;inset:0;width:330px;height:760px}
+.m1{left:40px;transition-delay:.9s}.m2{left:350px;transition-delay:1.15s}
+.hd{position:absolute;left:50%;transform-origin:50% 90%}
+.h1{width:190px;top:-5px;margin-left:-95px}.h2{width:196px;top:-28px;margin-left:-98px}
+#s3.play .pn{opacity:1;transform:none}
+#s3.play .prule{width:240px}
+#s3.play .pl,#s3.play .pw,#s3.play .pd{opacity:1}
+#s3.play .pg span{opacity:1;filter:none;transform:none}
+#s3.play .man{transform:none}
 #s3.play .acts{opacity:1;transform:none}
-#s3.play .shine{animation:shine 1.2s ease 2.6s}
-@keyframes shine{to{left:130%}}
-#s3.play .pl img{animation:bob 2s ease-in-out 2.4s infinite}
-@keyframes bob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#s3.play .h1{animation:bob 1.5s ease-in-out 2.2s infinite}
+#s3.play .h2{animation:bob 1.5s ease-in-out 2.2s infinite reverse}
+@keyframes bob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 /* yes state */
-.yes-msg{position:absolute;left:0;right:0;top:1112px;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s ease}
-.yes-msg b{display:block;font:400 54px Anton,Impact,sans-serif;letter-spacing:.06em;color:#e6d3a3}
-.yes-msg a{display:inline-block;margin-top:10px;padding:16px 28px;border-radius:999px;background:linear-gradient(90deg,#b48f52,#e6d3a3);color:#0f1620;text-decoration:none;font:600 24px Oswald,sans-serif;letter-spacing:.08em}
+.yes-msg{position:absolute;right:56px;top:516px;text-align:right;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.yes-msg b{display:block;font-weight:700;font-size:40px;letter-spacing:.12em;color:#16233a}
+.yes-msg a{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:999px;background:#16233a;color:#f8f4ec;text-decoration:none;font-weight:500;font-size:20px;letter-spacing:.08em}
 #s3.said .acts{opacity:0;pointer-events:none;transition-delay:0s}
 #s3.said .yes-msg{opacity:1;pointer-events:auto}
 /* corner controls */
-.ctl{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,166,96,.5);background:rgba(15,22,32,.8);color:#e6d3a3;font-size:20px;display:none;align-items:center;justify-content:center;cursor:pointer}
+.ctl{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,35,58,.25);background:rgba(248,244,236,.85);color:#16233a;font-size:20px;display:none;align-items:center;justify-content:center;cursor:pointer}
 .ctl.on{display:flex}
 #snd{right:14px}#rep{left:14px}
 #snd.off{opacity:.55;text-decoration:line-through}
@@ -120,33 +113,43 @@ button{font:inherit}
 
 <section class="scene" id="s3" aria-live="polite">
  <div id="pin">
-  <div class="card">
-   <div class="shine"></div>
-   <div class="num" aria-hidden="true">27</div>
-   <div class="nm">SEAN</div>
-   <div class="rd"><div>ROUND 1.</div><div>PICK 1.</div><div>POSITION:</div><div>GROOMSMAN</div></div>
-   <div class="pl">
-    <img src="head-b.png" alt="Sean">
-    <svg viewBox="0 0 500 470" aria-hidden="true">
-     <defs><linearGradient id="kit" x1="0" x2="1"><stop offset="0" stop-color="#1b2a44"/><stop offset=".5" stop-color="#22355a"/><stop offset="1" stop-color="#16233a"/></linearGradient></defs>
-     <path d="M150 30 Q250 6 350 30 L470 110 L440 230 L388 212 L388 470 L112 470 L112 212 L60 230 L30 110 Z" fill="url(#kit)"/>
-     <path d="M112 212 L112 470 L132 470 L132 200Z M388 212 L388 470 L368 470 L368 200Z" fill="#c9a660"/>
-     <path d="M30 110 L60 230 L82 222 L52 104Z M470 110 L440 230 L418 222 L448 104Z" fill="#c9a660"/>
-     <path d="M196 24 Q250 96 304 24" fill="none" stroke="#c9a660" stroke-width="12" stroke-linecap="round"/>
-     <path d="M150 30 Q250 6 350 30" fill="none" stroke="#0f1620" stroke-width="4" opacity=".4"/>
-     <g transform="translate(176 128)"><path d="M0 0 H48 V34 Q48 58 24 68 Q0 58 0 34Z" fill="#0f1620" stroke="#c9a660" stroke-width="3"/><text x="24" y="36" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="15" fill="#e6d3a3">M&amp;R</text></g>
-     <text x="320" y="200" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="96" fill="#e6d3a3">27</text>
-     <text x="250" y="420" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="22" letter-spacing="6" fill="#c9a660" opacity=".8">M&amp;R · 2027</text>
-    </svg>
-   </div>
-   <div class="band">
-    <div class="wy">WILL YOU BE MY</div>
-    <h1 aria-label="Groomsman?"><span>G</span><span>R</span><span>O</span><span>O</span><span>M</span><span>S</span><span>M</span><span>A</span><span>N</span><span>?</span></h1>
-    <div class="dt">27 · 03 · 2027 · MOKOPANE</div>
-   </div>
-  </div>
+  <div class="pn">SEAN</div>
+  <div class="pl">IT'S GOING TO BE LEGENDARY.</div>
+  <div class="prule"></div>
+  <div class="pw">WILL YOU BE MY</div>
+  <h1 class="pg" aria-label="Will you be my groomsman?"><span>G</span><span>R</span><span>O</span><span>O</span><span>M</span><span>S</span><span>M</span><span>A</span><span>N</span><span>?</span></h1>
+  <div class="pd">27 · 03 · 2027 · MOKOPANE</div>
   <div class="acts" id="acts"><button class="btn" id="yes">YES</button><button class="btn no" id="no">NO</button></div>
   <div class="yes-msg" id="yesmsg"><b>LET'S GO! 🤝</b><a id="wa" href="#">Tell Martin on WhatsApp</a></div>
+  <div class="man m1">
+   <svg viewBox="0 0 330 760" aria-hidden="true">
+    <path d="M70 250 Q165 205 260 250 L300 330 L292 560 L240 560 L240 760 L178 760 L170 600 L160 600 L152 760 L90 760 L90 560 L38 560 L30 330 Z" fill="#111317"/>
+    <path d="M128 236 L165 330 L202 236 L190 228 L165 290 L140 228Z" fill="#fbfaf6"/>
+    <path d="M150 300 L165 560 L180 300 L165 280Z" fill="#fbfaf6"/>
+    <path d="M118 238 L165 420 L110 330 L96 250Z" fill="#1d2026"/>
+    <path d="M212 238 L165 420 L220 330 L234 250Z" fill="#1d2026"/>
+    <path d="M140 262 L165 270 L190 262 L190 286 L165 278 L140 286Z" fill="#0b0c0e"/><circle cx="165" cy="274" r="6" fill="#0b0c0e"/>
+    <circle cx="165" cy="350" r="4" fill="#222"/><circle cx="165" cy="380" r="4" fill="#222"/>
+    <path d="M30 330 L38 560 L70 560 L76 345Z" fill="#0c0d10"/><path d="M300 330 L292 560 L260 560 L254 345Z" fill="#0c0d10"/>
+    <ellipse cx="54" cy="566" rx="22" ry="14" fill="#5a3b28"/><ellipse cx="276" cy="566" rx="22" ry="14" fill="#5a3b28"/>
+    <ellipse cx="122" cy="756" rx="46" ry="14" fill="#060708"/><ellipse cx="208" cy="756" rx="46" ry="14" fill="#060708"/>
+   </svg>
+   <img class="hd h1" src="head-a.png" alt="">
+  </div>
+  <div class="man m2">
+   <svg viewBox="0 0 330 760" aria-hidden="true">
+    <path d="M62 250 Q165 200 268 250 L308 330 L300 560 L246 560 L246 760 L180 760 L170 600 L160 600 L150 760 L84 760 L84 560 L30 560 L22 330 Z" fill="#1c2e4c"/>
+    <path d="M126 236 L165 330 L204 236 L190 228 L165 290 L140 228Z" fill="#f4f1ea"/>
+    <path d="M112 238 L165 440 L104 330 L90 252Z" fill="#24395c"/><path d="M218 238 L165 440 L226 330 L240 252Z" fill="#24395c"/>
+    <path d="M154 262 L176 262 L170 282 L182 420 L165 446 L148 420 L160 282Z" fill="#c9a24a"/><path d="M154 262 L176 262 L170 282 L160 282Z" fill="#a8842f"/>
+    <circle cx="165" cy="470" r="4" fill="#0f1a2c"/><circle cx="165" cy="505" r="4" fill="#0f1a2c"/>
+    <path d="M200 300 L232 296 L230 308 L202 312Z" fill="#f4f1ea"/>
+    <path d="M22 330 L30 560 L62 560 L70 345Z" fill="#16253e"/><path d="M308 330 L300 560 L268 560 L262 345Z" fill="#16253e"/>
+    <ellipse cx="46" cy="566" rx="22" ry="14" fill="#4a2f1f"/><ellipse cx="284" cy="566" rx="22" ry="14" fill="#4a2f1f"/>
+    <ellipse cx="118" cy="756" rx="46" ry="14" fill="#2a1a10"/><ellipse cx="212" cy="756" rx="46" ry="14" fill="#2a1a10"/>
+   </svg>
+   <img class="hd h2" src="head-b.png" alt="">
+  </div>
  </div>
 </section>
 
@@ -165,8 +168,8 @@ button{font:inherit}
  fit();addEventListener('resize',fit);
  // letter reveal order
  const order=[3,7,0,5,9,1,8,4,2,6];
- [...document.querySelectorAll('.band h1 span')].forEach((s,i)=>s.style.transitionDelay=(1.9+order.indexOf(i)*.12).toFixed(2)+'s');[...document.querySelectorAll('.rd div')].forEach((d,i)=>d.style.transitionDelay=(.8+i*.15).toFixed(2)+'s');
- const LINE="With the first pick in the 2027 draft…";let busy=false,timers=[];
+ [...document.querySelectorAll('.pg span')].forEach((s,i)=>s.style.transitionDelay=(1.7+order.indexOf(i)*.16).toFixed(2)+'s');
+ const LINE="It's time to suit up…";let busy=false,timers=[];
  const later=(f,ms)=>timers.push(setTimeout(f,ms));
  const music=()=>{try{audio.currentTime=0;audio.volume=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{});let v=0;const iv=setInterval(()=>{v=Math.min(.85,v+.06);try{audio.volume=v}catch(e){}if(v>=.85)clearInterval(iv)},100)}catch(e){}snd.classList.add('on');snd.classList.remove('off')};
  const showPoster=()=>{s3.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>s3.classList.add('play')));rep.classList.add('on')};
@@ -176,7 +179,7 @@ button{font:inherit}
   s1.classList.add('opening');
   later(()=>{s1.classList.add('gone');s2.classList.add('on');let k=0;typed.innerHTML='<i></i>';
    const iv=setInterval(()=>{k++;typed.innerHTML=LINE.slice(0,k)+'<i></i>';
-    if(k>=LINE.length){clearInterval(iv);later(()=>{s2.classList.remove('on');showPoster();busy=false},1100)}},60);
+    if(k>=LINE.length){clearInterval(iv);later(()=>{s2.classList.remove('on');showPoster();busy=false},1100)}},85);
    timers.push(iv)},800);
  });
  // runaway NO
@@ -186,7 +189,7 @@ button{font:inherit}
   n++;no.textContent=lines[n%lines.length];
   const r=no.getBoundingClientRect(),pad=16,maxX=innerWidth-r.width-pad,maxY=innerHeight-r.height-pad;
   const Y=$('yes').getBoundingClientRect();let x,y,tries=0;do{x=pad+Math.random()*(maxX-pad);y=pad+Math.random()*(maxY-pad);tries++}while(tries<40&&(Math.hypot(x-r.left,y-r.top)<140||(x<Y.right+12&&x+r.width>Y.left-12&&y<Y.bottom+12&&y+r.height>Y.top-12)));
-  Object.assign(no.style,{position:'fixed',left:x+'px',top:y+'px',zIndex:58,background:'#0f1620',transform:'rotate('+(Math.random()*16-8)+'deg)'});};
+  Object.assign(no.style,{position:'fixed',left:x+'px',top:y+'px',zIndex:58,background:'#f8f4ec',transform:'rotate('+(Math.random()*16-8)+'deg)'});};
  no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee()});
  no.addEventListener('pointerdown',flee);no.addEventListener('touchstart',flee,{passive:false});no.addEventListener('click',flee);
  // YES
@@ -204,7 +207,7 @@ button{font:inherit}
  function confetti(){
   if(RM)return;const c=$('petals'),x=c.getContext('2d');
   c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-  const cols=['#c9a660','#e6d3a3','#ffffff','#8a6a36','#22355a'];
+  const cols=['#c9a660','#e6d3a3','#16233a','#8a6a36','#f3e7c9'];
   const P=Array.from({length:110},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight,w:5+Math.random()*6,h:8+Math.random()*10,v:2+Math.random()*3,a:Math.random()*6.28,s:.05+Math.random()*.1,c:cols[Math.random()*cols.length|0]}));
   (function f(){x.clearRect(0,0,innerWidth,innerHeight);
    for(const p of P){p.y+=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*1.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}

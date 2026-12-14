@@ -106,6 +106,9 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .ph img{display:block;width:100%;height:auto;aspect-ratio:560/789;object-fit:cover;border-radius:150px 150px 22px 22px;border:5px solid #fffdf9;outline:1.5px solid var(--gold);outline-offset:4px;box-shadow:0 16px 34px rgba(110,90,55,.25)}
 .ph.wide{width:min(380px,92%)}
 .ph.wide img{aspect-ratio:700/525;border-radius:26px}
+.duo{margin:0 0 4px}.duo .ph{margin-bottom:20px}
+.ph.now{width:min(270px,72%)}
+.ph.now img{aspect-ratio:4/5;border-radius:140px 140px 22px 22px}
 .ph figcaption{margin-top:14px;font-style:italic;font-size:17px;color:var(--soft)}
 .name{font-family:"Pinyon Script",cursive;font-size:clamp(46px,12vw,68px);line-height:1.1;color:var(--gold);margin:0}
 .q{margin:6px 0 0;font-weight:600;font-size:clamp(36px,9vw,54px);line-height:1.08;text-wrap:balance}
@@ -122,10 +125,16 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 <section class="card" id="card" aria-live="polite">
  <svg class="f f1" viewBox="0 0 110 210" aria-hidden="true"><use href="#sprig"/></svg>
  <svg class="f f2" viewBox="0 0 110 210" aria-hidden="true"><use href="#sprig"/></svg>
- <figure class="ph wide">
-  <img src="mpho-photo.jpg" alt="Rethabile and Mpho as little girls" width="700" height="525">
-  <figcaption>Where it all started 🥹</figcaption>
- </figure>
+ <div class="duo">
+  <figure class="ph wide">
+   <img src="mpho-photo.jpg" alt="Rethabile and Mpho as little girls" width="700" height="525">
+   <figcaption>Then…</figcaption>
+  </figure>
+  <figure class="ph now">
+   <img src="mpho-now.jpg" alt="Rethabile and Mpho laughing together in traditional dress" width="560" height="700">
+   <figcaption>…and now 🥹</figcaption>
+  </figure>
+ </div>
  <div id="ask">
   <p class="name" id="nm">Mpho,</p>
   <h1 class="q">Will you be my bridesmaid?</h1>

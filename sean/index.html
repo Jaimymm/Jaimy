@@ -153,15 +153,13 @@ button{font:inherit}
  </div>
 </section>
 
-<button class="ctl" id="snd" aria-label="Turn music off">♪</button>
 <button class="ctl" id="rep" aria-label="Play again">↺</button>
-<audio id="bg" src="upbeat.mp3" loop preload="auto"></audio>
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <script>
 {
  const $=id=>document.getElementById(id);
- const s1=$('s1'),s2=$('s2'),s3=$('s3'),pin=$('pin'),typed=$('typed'),audio=$('bg'),snd=$('snd'),rep=$('rep'),no=$('no');
+ const s1=$('s1'),s2=$('s2'),s3=$('s3'),pin=$('pin'),typed=$('typed'),rep=$('rep'),no=$('no');
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // scale the 720x1280 poster to cover the screen width-first, never cropping the text
  const fit=()=>{const k=Math.min(innerWidth/720,innerHeight/1280);pin.style.transform='scale('+k+')'};
@@ -171,7 +169,7 @@ button{font:inherit}
  [...document.querySelectorAll('.pg span')].forEach((s,i)=>s.style.transitionDelay=(1.7+order.indexOf(i)*.16).toFixed(2)+'s');
  const LINE="It's time to suit up…";let busy=false,timers=[];
  const later=(f,ms)=>timers.push(setTimeout(f,ms));
- const music=()=>{try{audio.currentTime=0;audio.volume=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{});let v=0;const iv=setInterval(()=>{v=Math.min(.85,v+.06);try{audio.volume=v}catch(e){}if(v>=.85)clearInterval(iv)},100)}catch(e){}snd.classList.add('on');snd.classList.remove('off')};
+ const music=()=>{};
  const showPoster=()=>{s3.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>s3.classList.add('play')));rep.classList.add('on')};
  $('open').addEventListener('click',()=>{
   if(busy)return;busy=true;music();
@@ -195,14 +193,11 @@ button{font:inherit}
  // YES
  $('wa').href='https://wa.me/?text='+encodeURIComponent("Yes! I'd be honoured to be your groomsman, Martin 🤝 — Sean");
  $('yes').addEventListener('click',()=>{s3.classList.add('said');no.style.display='none';confetti()});
- // sound toggle
- snd.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{});snd.classList.remove('off');snd.setAttribute('aria-label','Turn music off')}else{audio.pause();snd.classList.add('off');snd.setAttribute('aria-label','Turn music on')}});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();else if(snd.classList.contains('on')&&!snd.classList.contains('off'))audio.play().catch(()=>{})});
  // replay
  rep.addEventListener('click',()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];busy=false;
   s3.classList.remove('on','play','said');s2.classList.remove('on');s1.classList.remove('gone','opening');
   $('acts').appendChild(no);no.style.cssText='';no.textContent='NO';n=0;
-  audio.pause();snd.classList.remove('on');rep.classList.remove('on')});
+  rep.classList.remove('on')});
  // gold confetti
  function confetti(){
   if(RM)return;const c=$('petals'),x=c.getContext('2d');

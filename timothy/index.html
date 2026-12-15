@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Little Note for Timothy</title>
+<meta name="description" content="A little note, just for you ✦ tap to open">
+<meta property="og:title" content="A Little Note for Timothy">
+<meta property="og:description" content="A little note, just for you ✦ tap to open">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaimymm.github.io/Jaimy/timothy/">
+<meta property="og:image" content="https://jaimymm.github.io/Jaimy/timothy/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Groomsman ask for Sean: navy envelope -> "It's time to suit up…" -> cream poster with the two of them in suits */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d131b;font-family:Cinzel,serif;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+button{font:inherit}
+/* 1. envelope */
+#s1{background:radial-gradient(90% 60% at 50% 40%,#1d2a3a 0,#0d131b 75%);transition:opacity .5s ease}
+#s1.gone{opacity:0;pointer-events:none}
+#open{all:unset;cursor:pointer;display:block;width:min(70vw,44vh,380px);transition:transform .8s cubic-bezier(.5,0,.3,1)}
+#open:focus-visible{outline:2px solid #d9c08a;outline-offset:8px;border-radius:10px}
+#open svg{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+#sealG,#flapL{transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .6s ease;transform-box:fill-box;transform-origin:center}
+#s1.opening #sealG{transform:translateY(-240px) rotate(-25deg) scale(.7);opacity:0}
+#s1.opening #flapL{transform:translateX(-100%);opacity:.15}
+#s1.opening #open{transform:scale(1.25)}
+.hint{margin-top:28px;color:#b9ad98;font:italic 500 20px "Cormorant Garamond",serif;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+/* 2. typed line */
+#s2{background:#f6f1e7;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#s2.on{opacity:1}
+#typed{font:italic 500 clamp(34px,9vw,58px) "Cormorant Garamond",serif;color:#1b2738}
+#typed i{display:inline-block;width:3px;height:.9em;background:#1b2738;margin-left:4px;vertical-align:-.1em;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+/* 3. poster */
+#s3{background:linear-gradient(180deg,#f8f4ec,#ece3d2);opacity:0;pointer-events:none;transition:opacity .5s ease;overflow:hidden}
+#s3.on{opacity:1;pointer-events:auto}
+#pin{position:absolute;left:50%;top:50%;width:720px;height:1280px;margin:-640px 0 0 -360px}
+.pn{position:absolute;left:56px;top:110px;font-weight:700;font-size:76px;letter-spacing:.12em;color:#16233a;opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.pl{position:absolute;left:62px;top:226px;font-weight:500;font-size:22px;letter-spacing:.22em;color:#6b6252;opacity:0;transition:opacity .6s ease .6s}
+.prule{position:absolute;left:62px;top:270px;height:3px;width:0;background:#b48f52;transition:width .7s ease .4s}
+.pw{position:absolute;right:56px;top:330px;font-weight:500;font-size:27px;letter-spacing:.3em;color:#6b6252;opacity:0;transition:opacity .5s ease 1.3s}
+.pg{position:absolute;right:50px;top:368px;margin:0;font-weight:700;font-size:62px;letter-spacing:.14em;color:#16233a;white-space:nowrap}
+.pg span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(-14px);transition:all .45s ease}
+.pd{position:absolute;right:58px;top:460px;font-weight:500;font-size:20px;letter-spacing:.26em;color:#8a6a36;opacity:0;transition:opacity .6s ease 3.2s}
+.acts{position:absolute;right:56px;top:516px;display:flex;gap:14px;opacity:0;transform:translateY(10px);transition:all .6s ease 3.6s}
+.btn{min-width:130px;min-height:58px;padding:10px 28px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:24px;letter-spacing:.08em;color:#f8f4ec;background:#16233a;box-shadow:0 10px 24px rgba(22,35,58,.25)}
+.btn.no{background:transparent;color:#16233a;border:2px solid #16233a;box-shadow:none;transition:left .25s ease,top .25s ease,transform .25s ease}
+.btn:focus-visible{outline:3px solid #b48f52;outline-offset:3px}
+.duo{position:absolute;left:20px;bottom:-6px;width:680px;height:760px;scale:.8;transform-origin:50% 100%;transform:translateY(900px);transition:transform 1s cubic-bezier(.34,1.45,.64,1) .9s}
+.duo svg{position:absolute;inset:0;width:680px;height:760px}
+.hd{position:absolute;left:50%;transform-origin:50% 90%}
+.hd{left:auto}.h1{width:186px;top:-78px;left:129px}.h2{width:268px;top:-50px;left:332px}
+#s3.play .pn{opacity:1;transform:none}
+#s3.play .prule{width:240px}
+#s3.play .pl,#s3.play .pw,#s3.play .pd{opacity:1}
+#s3.play .pg span{opacity:1;filter:none;transform:none}
+#s3.play .duo{transform:none}
+#s3.play .acts{opacity:1;transform:none}
+#s3.play .h1{animation:bob 1.5s ease-in-out 2.2s infinite}
+#s3.play .h2{animation:bob 1.5s ease-in-out 2.2s infinite reverse}
+@keyframes bob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* dance on YES */
+.duo .dz{position:absolute;inset:0}
+#s3.said .duo{animation:groove .6s ease-in-out infinite}
+@keyframes groove{0%,100%{transform:translateY(0) rotate(-2.5deg)}25%{transform:translateY(-14px) rotate(0)}50%{transform:translateY(0) rotate(2.5deg)}75%{transform:translateY(-14px) rotate(0)}}
+#s3.said .arm{animation:raise .6s ease-in-out infinite}
+#s3.said .aM{animation-name:raiseL}
+@keyframes raise{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}
+@keyframes raiseL{0%,100%{transform:rotate(0)}50%{transform:rotate(150deg)}}
+#s3.said .h1{animation:hop .6s ease-in-out infinite}
+#s3.said .h2{animation:hop .6s ease-in-out .3s infinite}
+@keyframes hop{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-10px)}}
+/* yes state */
+.yes-msg{position:absolute;z-index:6;right:56px;top:448px;text-align:right;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.yes-msg b{display:block;font-weight:700;font-size:40px;letter-spacing:.12em;color:#16233a}
+.yes-msg a{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:999px;background:#16233a;color:#f8f4ec;text-decoration:none;font-weight:500;font-size:20px;letter-spacing:.08em}
+#s3.said .acts{opacity:0;pointer-events:none;transition-delay:0s;visibility:hidden}
+#s3.said .pd{opacity:0;transition-delay:0s}
+#s3.said .yes-msg{opacity:1;pointer-events:auto}
+/* corner controls */
+.ctl{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,35,58,.25);background:rgba(248,244,236,.85);color:#16233a;font-size:20px;display:none;align-items:center;justify-content:center;cursor:pointer}
+.ctl.on{display:flex}
+#snd{right:14px}#rep{left:14px}
+#snd.off{opacity:.55;text-decoration:line-through}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+#bye{position:fixed;inset:0}
+</style>
+</head>
+<body>
+
+<section class="scene" id="s1">
+ <button id="open" aria-label="Open the envelope">
+  <svg viewBox="0 0 500 760">
+   <defs>
+    <radialGradient id="nwax" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#2f4466"/><stop offset=".6" stop-color="#1b2a44"/><stop offset="1" stop-color="#0f1a2c"/></radialGradient>
+    <linearGradient id="npaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3a66"/><stop offset="1" stop-color="#132848"/></linearGradient>
+    <linearGradient id="nflap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#244476"/><stop offset="1" stop-color="#17305a"/></linearGradient>
+   </defs>
+   <rect x="0" y="0" width="500" height="760" rx="14" fill="url(#npaper)"/>
+   <path d="M500 0 L250 380 L500 760Z" fill="#16305a" opacity=".9"/>
+   <g id="flapL"><path d="M0 0 L250 380 L0 760 Z" fill="url(#nflap)"/></g>
+   <text x="402" y="380" fill="#d9c08a" font-family="Cinzel,serif" font-weight="700" font-size="24" letter-spacing="10" text-anchor="middle" transform="rotate(90 402 380)">FROM MARTIN</text>
+   <g id="sealG"><g transform="translate(250 380)">
+    <circle r="62" fill="url(#nwax)"/>
+    <circle r="48" fill="none" stroke="#c9a660" stroke-width="2" opacity=".85"/>
+    <text y="16" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="46" fill="#d9c08a">M</text>
+   </g></g>
+  </svg>
+ </button>
+ <p class="hint">Tap the seal to open</p>
+</section>
+
+<section class="scene" id="s2" aria-live="polite"><div id="typed"></div></section>
+
+<section class="scene" id="s3" aria-live="polite">
+ <div id="pin">
+  <div class="pn">TIMOTHY</div>
+  <div class="pl">IT'S GOING TO BE LEGENDARY.</div>
+  <div class="prule"></div>
+  <div class="pw">WILL YOU BE MY</div>
+  <h1 class="pg" aria-label="Will you be my groomsman?"><span>G</span><span>R</span><span>O</span><span>O</span><span>M</span><span>S</span><span>M</span><span>A</span><span>N</span><span>?</span></h1>
+  <div class="pd">27 · 03 · 2027 · MOKOPANE</div>
+  <div class="acts" id="acts"><button class="btn" id="yes">YES</button><button class="btn no" id="no">NO</button></div>
+  <div class="yes-msg" id="yesmsg"><b>LET'S GO! 🤝</b><a id="wa" href="#">Tell Martin on WhatsApp</a></div>
+  <div class="duo">
+   <svg viewBox="0 0 680 760" aria-hidden="true">
+<path d="M318 196 Q352 168 418 164 Q518 160 556 188 L544 210 Q514 188 418 192 Q356 196 328 228 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<path d="M366 450 L550 450 L542 724 L470 724 L462 520 L454 520 L446 724 L374 724 Z" fill="#131519" stroke="#0a0b0d" stroke-width="2.5"/>
+<path d="M410 470 L408 722 M506 470 L508 722" stroke="#2a2e36" stroke-width="3" opacity=".6"/>
+<ellipse cx="408" cy="730" rx="48" ry="15" fill="#0a0a0c"/><ellipse cx="508" cy="730" rx="48" ry="15" fill="#0a0a0c"/>
+<ellipse cx="400" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/><ellipse cx="500" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/>
+<path d="M346 196 Q340 172 392 158 L420 148 L496 148 L524 158 Q576 172 570 196 L562 478 Q458 492 354 478 Z" fill="#16181d" stroke="#0a0b0d" stroke-width="2.5"/>
+<path d="M488 200 L562 210 L562 478 Q518 486 478 488 Z" fill="#000000" opacity=".55"/>
+<path d="M420 148 L458 330 L496 148 Z" fill="#ffffff"/>
+<path d="M420 148 L438 175 L458 160 L478 175 L496 148 Z" fill="#e9e6df"/>
+<path d="M420 148 L392 168 L408 230 L388 246 L454 338 L450 300 Z" fill="#24272e" stroke="#30343c" stroke-width="2"/>
+<path d="M496 148 L524 168 L508 230 L528 246 L462 338 L466 300 Z" fill="#24272e" stroke="#30343c" stroke-width="2"/>
+<path d="M510 262 L546 258 L548 268 L512 272Z" fill="#c9a660"/>
+<path d="M514 262 l8 -10 l8 9 l8 -9 l8 8" fill="#c9a660"/>
+<circle cx="458" cy="368" r="5" fill="#2c2f36"/>
+<circle cx="458" cy="406" r="5" fill="#2c2f36"/>
+<path d="M372 398 L418 396" stroke="#000000" stroke-width="3" opacity=".7"/>
+<path d="M449 162 L467 162 L464 180 L472 318 L458 340 L444 318 L452 180Z" fill="#0b0c0e"/>
+<path d="M449 162 L467 162 L464 180 L452 180Z" fill="#000" opacity=".5"/>
+<g class="arm aS" style="transform-origin:570px 196px">
+<path d="M566 192 Q600 198 600 262 L596 452 L562 452 L560 262 Z" fill="#16181d" stroke="#0a0b0d" stroke-width="2.5"/>
+<rect x="562" y="446" width="34" height="10" rx="3" fill="#ffffff"/>
+<ellipse cx="579" cy="474" rx="19" ry="24" fill="#5b3a26"/>
+<path d="M572 470 q7 10 14 0" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+</g>
+<path d="M130 450 L314 450 L306 724 L234 724 L226 520 L218 520 L210 724 L138 724 Z" fill="#efeae0" stroke="#b9ae98" stroke-width="2.5"/>
+<path d="M174 470 L172 722 M270 470 L272 722" stroke="#cfc7b6" stroke-width="3" opacity=".6"/>
+<ellipse cx="172" cy="730" rx="48" ry="15" fill="#0e0f12"/><ellipse cx="272" cy="730" rx="48" ry="15" fill="#0e0f12"/>
+<ellipse cx="164" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/><ellipse cx="264" cy="725" rx="18" ry="4" fill="#fff" opacity=".18"/>
+<path d="M110 196 Q104 172 156 158 L184 148 L260 148 L288 158 Q340 172 334 196 L326 478 Q222 492 118 478 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<path d="M252 200 L326 210 L326 478 Q282 486 242 488 Z" fill="#d6cdbb" opacity=".55"/>
+<path d="M184 148 L222 330 L260 148 Z" fill="#ffffff"/>
+<path d="M184 148 L202 175 L222 160 L242 175 L260 148 Z" fill="#e9e6df"/>
+<path d="M184 148 L156 168 L172 230 L152 246 L218 338 L214 300 Z" fill="#fbf9f4" stroke="#d3cbbb" stroke-width="2"/>
+<path d="M260 148 L288 168 L272 230 L292 246 L226 338 L230 300 Z" fill="#fbf9f4" stroke="#d3cbbb" stroke-width="2"/>
+<path d="M274 262 L310 258 L312 268 L276 272Z" fill="#111"/>
+<path d="M278 262 l8 -10 l8 9 l8 -9 l8 8" fill="#111"/>
+<circle cx="222" cy="368" r="5" fill="#1a1a1a"/>
+<circle cx="222" cy="406" r="5" fill="#1a1a1a"/>
+<path d="M136 398 L182 396" stroke="#d6cdbb" stroke-width="3" opacity=".7"/>
+<path d="M196 160 L220 170 L196 182 Z M248 160 L224 170 L248 182 Z" fill="#0b0c0e"/>
+<rect x="216" y="164" width="12" height="12" rx="3" fill="#000"/>
+<g class="arm aM" style="transform-origin:110px 196px">
+<path d="M114 192 Q80 198 80 262 L84 452 L118 452 L120 262 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<rect x="84" y="446" width="34" height="10" rx="3" fill="#ffffff"/>
+<ellipse cx="101" cy="474" rx="19" ry="24" fill="#5b3a26"/>
+<path d="M108 470 q-7 10 -14 0" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+</g>
+<path d="M314 200 Q342 170 428 166 L428 194 Q350 198 326 232 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
+<rect x="542" y="186" width="12" height="28" rx="3" fill="#fff" stroke="#cfc6b4" transform="rotate(30 548 200)"/>
+<ellipse cx="562" cy="210" rx="21" ry="16" fill="#5b3a26" transform="rotate(30 562 210)"/>
+<path d="M552 218 q10 6 20 2 M556 210 q10 6 20 2" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+</svg>
+   <img class="hd h1" src="head-a.png" alt="">
+   <img class="hd h2" src="head-b.png" alt="">
+  </div>
+</section>
+
+<button class="ctl" id="rep" aria-label="Play again">↺</button>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const s1=$('s1'),s2=$('s2'),s3=$('s3'),pin=$('pin'),typed=$('typed'),rep=$('rep'),no=$('no');
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // scale the 720x1280 poster to cover the screen width-first, never cropping the text
+ const fit=()=>{const k=Math.min(innerWidth/720,innerHeight/1280);pin.style.transform='scale('+k+')'};
+ fit();addEventListener('resize',fit);
+ // letter reveal order
+ const order=[3,7,0,5,9,1,8,4,2,6];
+ [...document.querySelectorAll('.pg span')].forEach((s,i)=>s.style.transitionDelay=(1.7+order.indexOf(i)*.16).toFixed(2)+'s');
+ const LINE="It's time to suit up…";let busy=false,timers=[];
+ const later=(f,ms)=>timers.push(setTimeout(f,ms));
+ const music=()=>{};
+ const showPoster=()=>{s3.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>s3.classList.add('play')));rep.classList.add('on')};
+ $('open').addEventListener('click',()=>{
+  if(busy)return;busy=true;music();
+  if(RM){s1.classList.add('gone');showPoster();busy=false;return}
+  s1.classList.add('opening');
+  later(()=>{s1.classList.add('gone');s2.classList.add('on');let k=0;typed.innerHTML='<i></i>';
+   const iv=setInterval(()=>{k++;typed.innerHTML=LINE.slice(0,k)+'<i></i>';
+    if(k>=LINE.length){clearInterval(iv);later(()=>{s2.classList.remove('on');showPoster();busy=false},1100)}},85);
+   timers.push(iv)},800);
+ });
+ // runaway NO
+ const lines=['NO','NOPE 😂','TRY AGAIN','NOT AN OPTION','JUST SAY YES'];let n=0,last=0;
+ const flee=e=>{if(e){e.preventDefault();e.stopPropagation()}const now=Date.now();if(now-last<300)return;last=now;
+  if(no.parentNode!==document.body)document.body.appendChild(no);
+  n++;no.textContent=lines[n%lines.length];
+  const r=no.getBoundingClientRect(),pad=16,maxX=innerWidth-r.width-pad,maxY=innerHeight-r.height-pad;
+  const Y=$('yes').getBoundingClientRect();let x,y,tries=0;do{x=pad+Math.random()*(maxX-pad);y=pad+Math.random()*(maxY-pad);tries++}while(tries<40&&(Math.hypot(x-r.left,y-r.top)<140||(x<Y.right+12&&x+r.width>Y.left-12&&y<Y.bottom+12&&y+r.height>Y.top-12)));
+  Object.assign(no.style,{position:'fixed',left:x+'px',top:y+'px',zIndex:58,background:'#f8f4ec',transform:'rotate('+(Math.random()*16-8)+'deg)'});};
+ no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee()});
+ no.addEventListener('pointerdown',flee);no.addEventListener('touchstart',flee,{passive:false});no.addEventListener('click',flee);
+ // YES
+ $('wa').href='https://wa.me/?text='+encodeURIComponent("Yes! I'd be honoured to be your groomsman, Martin 🤝 — Timothy");
+ $('yes').addEventListener('click',()=>{s3.classList.add('said');no.style.display='none';confetti()});
+ // replay
+ rep.addEventListener('click',()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];busy=false;
+  s3.classList.remove('on','play','said');s2.classList.remove('on');s1.classList.remove('gone','opening');
+  $('acts').appendChild(no);no.style.cssText='';no.textContent='NO';n=0;
+  rep.classList.remove('on')});
+ // gold confetti
+ function confetti(){
+  if(RM)return;const c=$('petals'),x=c.getContext('2d');
+  c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const cols=['#c9a660','#e6d3a3','#16233a','#8a6a36','#f3e7c9'];
+  const P=Array.from({length:110},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight,w:5+Math.random()*6,h:8+Math.random()*10,v:2+Math.random()*3,a:Math.random()*6.28,s:.05+Math.random()*.1,c:cols[Math.random()*cols.length|0]}));
+  (function f(){x.clearRect(0,0,innerWidth,innerHeight);
+   for(const p of P){p.y+=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*1.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+   if(P.some(p=>p.y<innerHeight+20))requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})();
+ }
+}
+</script>
+</body>
+</html>

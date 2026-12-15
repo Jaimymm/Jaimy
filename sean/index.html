@@ -69,11 +69,23 @@ button{font:inherit}
 #s3.play .h1{animation:bob 1.5s ease-in-out 2.2s infinite}
 #s3.play .h2{animation:bob 1.5s ease-in-out 2.2s infinite reverse}
 @keyframes bob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* dance on YES */
+.duo .dz{position:absolute;inset:0}
+#s3.said .duo{animation:groove .6s ease-in-out infinite}
+@keyframes groove{0%,100%{transform:translateY(0) rotate(-2.5deg)}25%{transform:translateY(-14px) rotate(0)}50%{transform:translateY(0) rotate(2.5deg)}75%{transform:translateY(-14px) rotate(0)}}
+#s3.said .arm{animation:raise .6s ease-in-out infinite}
+#s3.said .aM{animation-name:raiseL}
+@keyframes raise{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}
+@keyframes raiseL{0%,100%{transform:rotate(0)}50%{transform:rotate(150deg)}}
+#s3.said .h1{animation:hop .6s ease-in-out infinite}
+#s3.said .h2{animation:hop .6s ease-in-out .3s infinite}
+@keyframes hop{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-10px)}}
 /* yes state */
-.yes-msg{position:absolute;right:56px;top:516px;text-align:right;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.yes-msg{position:absolute;z-index:6;right:56px;top:448px;text-align:right;opacity:0;pointer-events:none;transition:opacity .5s ease}
 .yes-msg b{display:block;font-weight:700;font-size:40px;letter-spacing:.12em;color:#16233a}
 .yes-msg a{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:999px;background:#16233a;color:#f8f4ec;text-decoration:none;font-weight:500;font-size:20px;letter-spacing:.08em}
-#s3.said .acts{opacity:0;pointer-events:none;transition-delay:0s}
+#s3.said .acts{opacity:0;pointer-events:none;transition-delay:0s;visibility:hidden}
+#s3.said .pd{opacity:0;transition-delay:0s}
 #s3.said .yes-msg{opacity:1;pointer-events:auto}
 /* corner controls */
 .ctl{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,35,58,.25);background:rgba(248,244,236,.85);color:#16233a;font-size:20px;display:none;align-items:center;justify-content:center;cursor:pointer}
@@ -140,10 +152,12 @@ button{font:inherit}
 <path d="M372 398 L418 396" stroke="#000000" stroke-width="3" opacity=".7"/>
 <path d="M449 162 L467 162 L464 180 L472 318 L458 340 L444 318 L452 180Z" fill="#0b0c0e"/>
 <path d="M449 162 L467 162 L464 180 L452 180Z" fill="#000" opacity=".5"/>
+<g class="arm aS" style="transform-origin:570px 196px">
 <path d="M566 192 Q600 198 600 262 L596 452 L562 452 L560 262 Z" fill="#16181d" stroke="#0a0b0d" stroke-width="2.5"/>
 <rect x="562" y="446" width="34" height="10" rx="3" fill="#ffffff"/>
 <ellipse cx="579" cy="474" rx="19" ry="24" fill="#5b3a26"/>
 <path d="M572 470 q7 10 14 0" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+</g>
 <path d="M130 450 L314 450 L306 724 L234 724 L226 520 L218 520 L210 724 L138 724 Z" fill="#efeae0" stroke="#b9ae98" stroke-width="2.5"/>
 <path d="M174 470 L172 722 M270 470 L272 722" stroke="#cfc7b6" stroke-width="3" opacity=".6"/>
 <ellipse cx="172" cy="730" rx="48" ry="15" fill="#0e0f12"/><ellipse cx="272" cy="730" rx="48" ry="15" fill="#0e0f12"/>
@@ -161,10 +175,12 @@ button{font:inherit}
 <path d="M136 398 L182 396" stroke="#d6cdbb" stroke-width="3" opacity=".7"/>
 <path d="M196 160 L220 170 L196 182 Z M248 160 L224 170 L248 182 Z" fill="#0b0c0e"/>
 <rect x="216" y="164" width="12" height="12" rx="3" fill="#000"/>
+<g class="arm aM" style="transform-origin:110px 196px">
 <path d="M114 192 Q80 198 80 262 L84 452 L118 452 L120 262 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
 <rect x="84" y="446" width="34" height="10" rx="3" fill="#ffffff"/>
 <ellipse cx="101" cy="474" rx="19" ry="24" fill="#5b3a26"/>
 <path d="M108 470 q-7 10 -14 0" stroke="#4a2f1f" stroke-width="2" fill="none"/>
+</g>
 <path d="M314 200 Q342 170 428 166 L428 194 Q350 198 326 232 Z" fill="#f6f3ec" stroke="#b9ae98" stroke-width="2.5"/>
 <rect x="542" y="186" width="12" height="28" rx="3" fill="#fff" stroke="#cfc6b4" transform="rotate(30 548 200)"/>
 <ellipse cx="562" cy="210" rx="21" ry="16" fill="#5b3a26" transform="rotate(30 562 210)"/>

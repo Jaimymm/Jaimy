@@ -120,6 +120,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .sign{margin:30px 0 0;font-family:"Pinyon Script",cursive;font-size:34px;color:#4a3d2c}
 </style>
 <section class="card" id="card" aria-live="polite">
+ <div class="cspk" aria-hidden="true"><i style="left:8%;top:30%"></i><i style="left:90%;top:22%;animation-delay:.5s"></i><i style="left:6%;top:62%;animation-delay:1.2s"></i><i style="left:92%;top:58%;animation-delay:.8s"></i><i style="left:14%;top:90%;animation-delay:1.6s"></i><i style="left:86%;top:92%;animation-delay:.2s"></i><i style="left:50%;top:1.5%;animation-delay:1s"></i></div>
  <svg class="f f1" viewBox="0 0 110 210" aria-hidden="true"><use href="#sprig"/></svg>
  <svg class="f f2" viewBox="0 0 110 210" aria-hidden="true"><use href="#sprig"/></svg>
  <figure class="ph">
@@ -129,7 +130,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  <div id="ask">
   <p class="badge">★ you’ve been upgraded ★</p>
   <p class="name" id="nm">Nthabi,</p>
-  <h1 class="q">Will you be my <span class="moh">Maid of Honour?</span></h1>
+  <h1 class="q" aria-label="Will you be my Maid of Honour?">Will you be my <span class="old" aria-hidden="true">bridesmaid?</span><span class="moh">Maid of Honour?</span></h1>
   <p class="msg">I already asked you to be my bridesmaid — but the more I thought about it, the more I knew it had to be more than that. From the day we met in varsity back in 2021, we just clicked: the same weird sense of humour, the inside jokes nobody else gets, and more laughing-until-we-cry moments than I can count. So when I pictured the person standing closest to me as I say “I do”, there was only ever one answer: you. 💛</p>
   <p class="meta">27 · 03 · 2027 &nbsp;·&nbsp; MOKOPANE</p>
   <div class="acts">
@@ -159,7 +160,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 .typed.on{opacity:1}
 .typed i{display:inline-block;width:2px;height:.9em;background:#2b241c;margin-left:4px;vertical-align:-.1em;animation:bl .9s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.badge{display:inline-block;margin:0 0 10px;padding:6px 16px;border:1.5px solid #b48f52;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#8a6a36;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.95) 50%,transparent 70%) -200% 0/200% 100% no-repeat;animation:sheen 3.5s ease-in-out 1s infinite}
+.badge{display:inline-block;white-space:nowrap;margin:0 0 10px;padding:6px 14px;border:1.5px solid #b48f52;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8a6a36;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.95) 50%,transparent 70%) -200% 0/200% 100% no-repeat;animation:sheen 3.5s ease-in-out 1s infinite}
 @keyframes sheen{0%{background-position:-200% 0}60%,100%{background-position:200% 0}}
 .moh{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.25em;line-height:1.15;background:linear-gradient(100deg,#a8864f 0,#a8864f 40%,#f3e2ac 50%,#a8864f 60%,#a8864f 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldrun 4s linear infinite;padding:0 .1em}
 @keyframes goldrun{from{background-position:100% 0}to{background-position:-200% 0}}
@@ -171,6 +172,23 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
 @keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(-40deg)}100%{opacity:.9;transform:scale(1) rotate(-14deg)}}
 @media (prefers-reduced-motion:reduce){.stamp{opacity:.9;transform:rotate(-14deg)}}
 </style>
+
+<style>
+.cspk{position:absolute;inset:0;pointer-events:none;z-index:2}
+.cspk i{position:absolute;width:14px;height:14px;background:#c9a660;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twk 2.4s ease-in-out infinite;opacity:0}
+.card{border:1.5px solid rgba(201,166,96,.55);box-shadow:0 24px 60px rgba(110,90,55,.22),0 0 0 6px rgba(255,253,249,.6),0 0 0 7.5px rgba(201,166,96,.35)}
+.old{position:relative;display:inline-block;color:#9b8d7a;font-weight:500;margin-left:.2em}
+.old::after{content:"";position:absolute;left:-4%;top:54%;height:3px;width:0;background:#b48f52;border-radius:2px;transform:rotate(-4deg)}
+.card.show .old::after{animation:strike .6s ease 1.1s forwards}
+@keyframes strike{to{width:108%}}
+.card.show .moh{opacity:0;transform:scale(.6);animation:goldrun 4s linear 2.4s infinite,pop .8s cubic-bezier(.3,1.6,.5,1) 1.8s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;font-size:24px;animation:rise linear forwards;opacity:.9}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.card.show .moh{opacity:1;transform:none}.old::after{width:108%}}
+</style>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
 <canvas id="petals" class="scene" aria-hidden="true"></canvas>
 
 <script>
@@ -215,7 +233,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  const msg="Yes! I'd be honoured to be your maid of honour, Rethabile 💛🥂 — Nthabi";
  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
 
- function sayYes(){think.style.display='none';document.getElementById('ask').hidden=true;document.getElementById('thanks').hidden=false;fireworks();setTimeout(petals,1500)}
+ function sayYes(){think.style.display='none';document.getElementById('ask').hidden=true;document.getElementById('thanks').hidden=false;fireworks();setTimeout(petals,1500);hearts()}
  document.getElementById('yes').addEventListener('click',sayYes);
  document.getElementById('again').addEventListener('click',()=>{
   timers.forEach(x=>{clearTimeout(x);clearInterval(x)});timers=[];busy=false;typed.classList.remove('on');card.classList.remove('show');document.getElementById('ask').hidden=false;document.getElementById('thanks').hidden=true;
@@ -224,6 +242,12 @@ body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.55 "Cormorant Garamo
  });
 
 
+ function hearts(){
+  if(RM)return;const h=document.getElementById('hearts');const set=['💛','🤍','✨','💛','🥂'];
+  for(let i=0;i<26;i++)setTimeout(()=>{const s=document.createElement('span');s.textContent=set[i%set.length];
+   s.style.left=(4+Math.random()*92)+'%';s.style.fontSize=(18+Math.random()*16)+'px';s.style.animationDuration=(4+Math.random()*3)+'s';
+   h.appendChild(s);setTimeout(()=>s.remove(),7500)},1200+i*180);
+ }
  function fireworks(){
   if(RM)return;const c=document.getElementById('petals'),x=c.getContext('2d');
   c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);

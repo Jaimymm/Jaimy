@@ -116,6 +116,8 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 #reply .c input{position:absolute;opacity:0}
 #reply .c:has(:checked){background:var(--nude);border-color:var(--nude);color:#fff}
 #reply .c:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+#reply .step{display:grid;gap:13px}#reply .step[hidden]{display:none}#reply .step b{font-weight:700}#reply .big{outline:0;margin-top:8px}
+#reply .redo a{display:inline-block;padding:9px 4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 #oops{color:#a3262a;min-height:1.45em}
 </style>
 </head>
@@ -192,16 +194,29 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 <dialog id="full" aria-label="Dress code"><img alt=""><button class="btn" id="shut">Close</button></dialog>
 <dialog id="reply" aria-labelledby="rh"><form novalidate>
   <h2 id="rh">Will you join us?</h2>
-  <label class="f">Your name and surname<input type="text" id="who" autocomplete="name" maxlength="80"></label>
-  <fieldset><legend>Your answer</legend>
-    <label class="c"><input type="radio" name="a" value="yes">Yes, I will be there</label>
-    <label class="c"><input type="radio" name="a" value="no">Sorry, I can't make it</label></fieldset>
-  <label class="f">A message for us (optional)<input type="text" id="note" maxlength="200"></label>
-  <p id="oops" role="alert"></p>
-  <p>Send your reply on WhatsApp to either number</p>
-  <a class="btn send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">WhatsApp 071 517 7619</a>
-  <a class="btn send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">WhatsApp 082 057 3365</a>
-  <p>WhatsApp opens with your reply written. Press send there to finish.</p>
+  <div class="step" id="ask">
+    <label class="f">Your name and surname<input type="text" id="who" autocomplete="name" maxlength="80"></label>
+    <fieldset><legend>Your answer</legend>
+      <label class="c"><input type="radio" name="a" value="yes">Yes, I will be there</label>
+      <label class="c"><input type="radio" name="a" value="no">Sorry, I can't make it</label></fieldset>
+    <label class="f">A message for us (optional)<input type="text" id="note" maxlength="200"></label>
+    <p id="oops" role="alert"></p>
+    <p><b>You can only reply once</b>, so please check your answer. It goes to both of us, in two quick taps.</p>
+    <a class="btn send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">Send my RSVP on WhatsApp</a>
+    <p>WhatsApp opens with your reply written. Press send there, then come back here.</p>
+  </div>
+  <div class="step" id="two" hidden>
+    <p class="big" tabindex="-1">Almost done</p>
+    <p>Please send the same reply to our second number, so that we both have it.</p>
+    <a class="btn send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">Send to 082 057 3365</a>
+    <p class="redo">First one didn't send? <a class="send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">Send to 071 517 7619 again</a></p>
+  </div>
+  <div class="step" id="done" hidden>
+    <p class="big" tabindex="-1">Thank you<span id="tn"></span></p>
+    <p id="ta"></p>
+    <p>You have already replied, so there is nothing more to do. If your plans change, please message us on WhatsApp.</p>
+    <p class="redo">Message didn't send? Send it again to<br><a class="send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">071 517 7619</a> or <a class="send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">082 057 3365</a></p>
+  </div>
   <button type="button" class="btn line" id="back">Back</button>
 </form></dialog>
 <script>
@@ -262,17 +277,35 @@ addEventListener('keydown',e=>{if(!live||full.open||reply.open)return;if(e.key==
 document.addEventListener('visibilitychange',music);
 document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=full.querySelector('img');i.src=b.dataset.card;i.alt=b.dataset.alt;full.showModal()});
 $('#shut').onclick=()=>full.close();full.onclick=e=>{if(e.target!==$('#shut'))full.close()};
-// RSVP: opens WhatsApp with the reply written, to the number in data-wa
-const reply=$('#reply'), sends=[...document.querySelectorAll('.send')];
-$('#rsvp').onclick=()=>reply.showModal();
+// RSVP: opens WhatsApp with the reply written, first to one number and then the other. One reply per phone.
+// Opening the page with ?newrsvp clears the saved reply on that phone.
+const reply=$('#reply'), KEY='mr-rsvp', FIRST='27715177619';
+let mine=null;
+try{if(new URLSearchParams(location.search).has('newrsvp'))localStorage.removeItem(KEY);mine=JSON.parse(localStorage.getItem(KEY))}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch{}};
+function step(){
+  const k=!mine?'ask':mine.both?'done':'two';
+  for(const id of ['ask','two','done'])$('#'+id).hidden=id!==k;
+  $('#rh').textContent=k==='ask'?'Will you join us?':'Your RSVP';
+  $('#rsvp').textContent=k==='ask'?'RSVP now':k==='two'?'Finish my RSVP':'RSVP sent';
+  if(mine){$('#tn').textContent=', '+mine.n;$('#ta').textContent=mine.a==='yes'?'You said: Yes, I will be there.':"You said: Sorry, I can't make it."}
+  if(reply.open){reply.scrollTop=0;if(k!=='ask')$('#'+k+' .big').focus({preventScroll:true})}
+}
+step();
+$('#rsvp').onclick=()=>{reply.showModal();step()};
 $('#back').onclick=()=>reply.close();
 reply.querySelector('form').onsubmit=e=>{e.preventDefault();document.activeElement.blur()};
-sends.forEach(send=>send.onclick=e=>{
-  const n=$('#who').value.trim(), a=reply.querySelector('[name=a]:checked'), m=$('#note').value.trim();
-  $('#oops').textContent=!n?'Please add your name and surname':!a?'Please choose yes or no':'';if(!n||!a)$('#oops').scrollIntoView({block:'center'});
-  if(!n||!a){e.preventDefault();if(!n)$('#who').focus();return}
-  const t=(a.value==='yes'?'RSVP: YES':'RSVP: NO')+'\nName: '+n+'\n'+(a.value==='yes'?"I will be at Martin & Rethabile's wedding on 27 March 2027.":"Sorry, I can't make it to Martin & Rethabile's wedding on 27 March 2027.")+(m?'\nMessage: '+m:'');
-  send.href='https://wa.me/'+send.dataset.wa+'?text='+encodeURIComponent(t);
+reply.querySelectorAll('.send').forEach(send=>send.onclick=e=>{
+  if(!mine){
+    const n=$('#who').value.trim(), a=reply.querySelector('[name=a]:checked');
+    $('#oops').textContent=!n?'Please add your name and surname':!a?'Please choose yes or no':'';
+    if(!n||!a){e.preventDefault();$('#oops').scrollIntoView({block:'center'});if(!n)$('#who').focus();return}
+    mine={n,a:a.value,m:$('#note').value.trim()};
+  }
+  const {n,a,m}=mine;
+  send.href='https://wa.me/'+send.dataset.wa+'?text='+encodeURIComponent((a==='yes'?'RSVP: YES':'RSVP: NO')+'\nName: '+n+'\n'+(a==='yes'?"I will be at Martin & Rethabile's wedding on 27 March 2027.":"Sorry, I can't make it to Martin & Rethabile's wedding on 27 March 2027.")+(m?'\nMessage: '+m:''));
+  if(send.dataset.wa!==FIRST)mine.both=true;
+  keep();setTimeout(step,600);
 });
 $('#again').onclick=()=>{setStop(false);show(0)};
 }

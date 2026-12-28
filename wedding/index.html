@@ -202,20 +202,20 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <label class="f">A message for us (optional)<input type="text" id="note" maxlength="200"></label>
     <p id="oops" role="alert"></p>
     <p><b>You can only reply once</b>, so please check your answer. It goes to both of us, in two quick taps.</p>
-    <a class="btn send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">Send my RSVP on WhatsApp</a>
+    <a class="btn send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">Send my RSVP on WhatsApp</a>
     <p>WhatsApp opens with your reply written. Press send there, then come back here.</p>
   </div>
   <div class="step" id="two" hidden>
     <p class="big" tabindex="-1">Almost done</p>
     <p>Please send the same reply to our second number, so that we both have it.</p>
-    <a class="btn send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">Send to 082 057 3365</a>
-    <p class="redo">First one didn't send? <a class="send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">Send to 071 517 7619 again</a></p>
+    <a class="btn send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">Send to 071 517 7619</a>
+    <p class="redo">First one didn't send? <a class="send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">Send to 082 057 3365 again</a></p>
   </div>
   <div class="step" id="done" hidden>
     <p class="big" tabindex="-1">Thank you<span id="tn"></span></p>
     <p id="ta"></p>
     <p>You have already replied, so there is nothing more to do. If your plans change, please message us on WhatsApp.</p>
-    <p class="redo">Message didn't send? Send it again to<br><a class="send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">071 517 7619</a> or <a class="send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">082 057 3365</a></p>
+    <p class="redo">Message didn't send? Send it again to<br><a class="send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">082 057 3365</a> or <a class="send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">071 517 7619</a></p>
   </div>
   <button type="button" class="btn line" id="back">Back</button>
 </form></dialog>
@@ -279,7 +279,7 @@ document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=full.
 $('#shut').onclick=()=>full.close();full.onclick=e=>{if(e.target!==$('#shut'))full.close()};
 // RSVP: opens WhatsApp with the reply written, first to one number and then the other. One reply per phone.
 // Opening the page with ?newrsvp clears the saved reply on that phone.
-const reply=$('#reply'), KEY='mr-rsvp', FIRST='27715177619';
+const reply=$('#reply'), KEY='mr-rsvp', FIRST='27820573365';
 let mine=null;
 try{if(new URLSearchParams(location.search).has('newrsvp'))localStorage.removeItem(KEY);mine=JSON.parse(localStorage.getItem(KEY))}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch{}};

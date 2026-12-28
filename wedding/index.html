@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Martin &amp; Rethabile</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="You are invited. Tap to open.">
+<meta property="og:title" content="Martin &amp; Rethabile">
+<meta property="og:description" content="You are invited. Tap to open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaimymm.github.io/Jaimy/wedding/">
+<meta property="og:image" content="https://jaimymm.github.io/Jaimy/wedding/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fefdfb;--ink:#2e2b2d;--nude:#775d47;--gold:#c4a37c;--wall:#e6e2e5}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:#efe4d8;color:var(--ink);font:400 17px/1.45 Jost,system-ui,sans-serif;display:grid;place-items:center}
+#stage{position:relative;width:100%;height:100vh;height:100dvh;background:var(--paper);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;container-type:size}
+@media(min-width:620px){#stage{width:min(100%,calc(100dvh*.5625))}}
+button,a.btn{font:500 17px/1 Jost,system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none}
+.btn.line{background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* envelope */
+#env{position:absolute;inset:0;z-index:5;background:var(--wall);transition:opacity .8s,background-color 1s}
+#env.white{background:var(--paper)}#env.gone{opacity:0;pointer-events:none}
+#env img,#env video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+#env.white img{opacity:0}
+#open{position:absolute;inset:0;width:100%;border:0;background:none;color:var(--ink)}
+#open span{position:absolute;left:50%;bottom:max(5cqh,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.88);border-radius:99px;padding:15px 26px;animation:nudge 1.9s ease-in-out infinite}
+#open i{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff;animation:ring 1.9s ease-out infinite}
+@keyframes nudge{50%{transform:translate(-50%,-6px)}}
+@keyframes ring{from{transform:scale(.6);opacity:.95}to{transform:scale(1.7);opacity:0}}
+
+/* pages */
+.page{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 42cqh;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s;background:var(--paper)}
+.page.on{opacity:1;visibility:visible;transition:opacity .7s}
+.words{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 56px) 22px 12px;gap:1.7cqh}
+.photo{position:relative;overflow:hidden;background:#555}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.page.on .photo img{animation:drift 11s ease-out both}
+@keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.07)}}
+.photo::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(20,18,19,.62))}
+.photo p{position:absolute;z-index:1;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));text-align:center;color:#fff;font:400 clamp(26px,4.6cqh,40px)/1 "Pinyon Script",cursive}
+.words>*{opacity:0}.page.on .words>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*.2s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.words>*{opacity:1}}
+h2{font:400 clamp(34px,min(7.4cqh,12.6cqw),66px)/1.12 "Pinyon Script",cursive}
+.big{font:400 clamp(20px,3.5cqh,31px)/1.28 "Bodoni Moda",Didot,serif;text-wrap:balance}
+.it{font:italic 500 clamp(17px,2.7cqh,24px)/1.3 "Bodoni Moda",Didot,serif;color:var(--nude)}
+.num{font:400 clamp(84px,17cqh,160px)/.9 "Bodoni Moda",Didot,serif}
+.rule{width:60px;height:1px;background:var(--gold);flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;z-index:4}
+dl{display:grid;grid-template-columns:auto auto;gap:1.7cqh 20px;text-align:left;align-items:baseline}
+dt{font:400 clamp(22px,3.6cqh,32px)/1 "Bodoni Moda",Didot,serif;text-align:right}dd{font-size:clamp(16px,2.4cqh,21px)}
+#p-dress{grid-template-rows:auto minmax(0,1fr)}
+#p-dress .words{padding-bottom:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 16px max(22px,env(safe-area-inset-bottom));position:relative;z-index:4}
+.cards button{border:0;padding:0;background:none;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;color:var(--ink);height:100%}
+.cards img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;border-radius:10px;box-shadow:0 4px 18px rgba(80,60,45,.18)}
+.cards .btn{width:100%}
+
+/* story controls */
+#bars{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;gap:4px}
+#bars b{flex:1;height:3px;border-radius:3px;background:#dfd5ca;overflow:hidden}#bars b::after{content:"";display:block;height:100%;background:var(--nude);transform-origin:0 0;transform:scaleX(var(--p,0))}
+#ctl{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 17px);right:6px;display:flex}
+#ctl button{width:44px;height:44px;border:0;background:none;color:var(--nude);display:grid;place-items:center}
+#ctl svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:absolute;z-index:3;top:64px;bottom:0;border:0;background:none}#prev{left:0;width:32%}#next{right:0;width:68%}
+#stage.sealed :is(#bars,#ctl,.nav){visibility:hidden}
+dialog{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh}
+dialog::backdrop{background:rgba(40,32,28,.94)}
+#full img{width:100%;height:calc(100% - 78px - env(safe-area-inset-bottom));object-fit:contain}
+#full button{background:#fff;color:var(--ink);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 15px);box-shadow:0 3px 16px rgba(0,0,0,.35)}
+#reply{overflow:auto;background:var(--paper);color:var(--ink)}
+#reply form{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 24px 28px;display:grid;gap:13px;text-align:center}
+#reply h2{font-size:46px}
+#reply label.f{display:grid;gap:7px;text-align:left}
+#reply input[type=text]{width:100%;min-height:50px;padding:0 16px;border:1px solid #a8917c;border-radius:12px;background:#fff;color:var(--ink);font:400 17px Jost,system-ui,sans-serif}
+#reply fieldset{border:0;padding:0;display:grid;gap:10px}
+#reply legend{text-align:left;padding-bottom:7px}
+#reply .c{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border:1px solid #a8917c;border-radius:99px;cursor:pointer;background:#fff}
+#reply .c input{position:absolute;opacity:0}
+#reply .c:has(:checked){background:var(--nude);border-color:var(--nude);color:#fff}
+#reply .c:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+#oops{color:#a3262a;min-height:1.45em}
+</style>
+</head>
+<body>
+<main id="stage" class="sealed">
+  <div id="env">
+    <img src="envelope.jpg" alt="Cream envelope tied with a white satin bow, addressed Martin and Rethabile">
+    <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+    <button id="open"><i></i><span>Tap the bow to open</span></button>
+  </div>
+
+  <section class="page" data-s="7"><div class="words">
+    <p class="it">Together with our families</p><div class="rule"></div>
+    <p class="big">we joyfully request the honour of your presence at our wedding</p>
+    <p>as we begin our life together<br>as husband and wife</p></div>
+    <div class="photo"><img src="welcome.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
+  <section class="page" data-s="8"><div class="words">
+    <p class="big">Saturday</p><p class="num">27</p><p class="big">March 2027 at 11:00</p>
+    <p class="it" id="count"></p>
+    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Martin%20%26%20Rethabile%27s%20wedding&amp;dates=20270327T090000Z/20270327T215900Z&amp;location=Aboo%20Tayob%20Hall%2C%2027%20Boekenhout%20Avenue%2C%20Mokopane&amp;details=11%3A00%20Matrimony%0A12%3A00%20Welcome%20drinks%20and%20snacks%0A13%3A00%20Reception%20till%20late">Add to calendar</a></div></div>
+    <div class="photo"><img src="date.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
+  <section class="page" data-s="8"><div class="words">
+    <h2>Aboo Tayob Hall</h2><div class="rule"></div><p class="big">Mokopane</p><p>27 Boekenhout Avenue</p>
+    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Aboo%20Tayob%20Hall%2C%2027%20Boekenhout%20Avenue%2C%20Mokopane">Get directions</a></div></div>
+    <div class="photo"><img src="venue.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
+  <section class="page" data-s="8"><div class="words">
+    <h2>Order of the day</h2><div class="rule"></div>
+    <dl><dt>11:00</dt><dd>Matrimony</dd><dt>12:00</dt><dd>Welcome drinks and snacks</dd><dt>13:00</dt><dd>Reception till late</dd></dl></div>
+    <div class="photo"><img src="order.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
+  <section class="page" id="p-dress" data-s="11"><div class="words">
+    <h2>We want drama!</h2><p class="big">Black tie, Met Gala style</p><p>Tap a card to see it in full</p></div>
+    <div class="cards">
+      <button data-card="ladies.jpg" data-alt="Dress code for the ladies"><img src="ladies.jpg" alt=""><span class="btn">Ladies</span></button>
+      <button data-card="gentlemen.jpg" data-alt="Dress code for the gentlemen"><img src="gentlemen.jpg" alt=""><span class="btn">Gentlemen</span></button>
+    </div></section>
+
+  <section class="page" data-s="6"><div class="words">
+    <h2>Gifts</h2><div class="rule"></div><p class="big">Gifts are warmly welcomed, but vouchers are preferred</p></div>
+    <div class="photo"><img src="gifts.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
+  <section class="page" data-s="0"><div class="words">
+    <h2>Will you join us?</h2><p class="big">Kindly RSVP by 15 January 2027</p><p>One reply per guest</p>
+    <div class="acts"><button class="btn" id="rsvp">RSVP now</button><button class="btn line" id="again">Watch again</button></div></div>
+    <div class="photo"><img src="rsvp.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
+  <button class="nav" id="prev" aria-label="Previous page"></button><button class="nav" id="next" aria-label="Next page"></button>
+  <div id="bars" aria-hidden="true"></div>
+  <div id="ctl"><button id="pause" aria-label="Pause"></button><button id="sound" aria-label="Turn music off"></button></div>
+</main>
+<dialog id="full" aria-label="Dress code"><img alt=""><button class="btn" id="shut">Close</button></dialog>
+<dialog id="reply" aria-labelledby="rh"><form novalidate>
+  <h2 id="rh">Will you join us?</h2>
+  <label class="f">Your name and surname<input type="text" id="who" autocomplete="name" maxlength="80"></label>
+  <fieldset><legend>Your answer</legend>
+    <label class="c"><input type="radio" name="a" value="yes">Yes, I will be there</label>
+    <label class="c"><input type="radio" name="a" value="no">Sorry, I can't make it</label></fieldset>
+  <label class="f">A message for us (optional)<input type="text" id="note" maxlength="200"></label>
+  <p id="oops" role="alert"></p>
+  <p>Send your reply on WhatsApp to either number</p>
+  <a class="btn send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">WhatsApp 071 517 7619</a>
+  <a class="btn send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">WhatsApp 082 057 3365</a>
+  <p>WhatsApp opens with your reply written. Press send there to finish.</p>
+  <button type="button" class="btn line" id="back">Back</button>
+</form></dialog>
+<script>
+{
+const $=s=>document.querySelector(s), stage=$('#stage'), env=$('#env'), film=$('#film'), pages=[...document.querySelectorAll('.page')], bars=$('#bars'), full=$('#full');
+pages.forEach(p=>{bars.append(document.createElement('b'));p.inert=true;[...p.querySelectorAll('.words>*')].forEach((e,i)=>e.style.setProperty('--i',i))});
+const icon={pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M7 4.5v15l12-7.500z"/>',on:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',off:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'};
+const draw=(b,k)=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon[k]+'</svg>';
+
+const days=Math.ceil((Date.UTC(2027,2,27)-Date.now()-72e5)/864e5);
+$('#count').textContent=days>1?days+' days to go':days===1?'Tomorrow!':days===0?'Today!':'Thank you for celebrating with us';
+
+// iPhones need media in memory when a host does not serve byte ranges
+const song=new Audio(); song.loop=true; song.preload='auto'; song.src='song.mp3'; film.src='envelope.mp4';
+for(const [m,u] of [[song,'song.mp3'],[film,'envelope.mp4']]) fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.paused&&!m.currentTime)m.src=URL.createObjectURL(b)}).catch(()=>{});
+
+let at=-1,spent=0,last=0,stopped=false,held=false,muted=false,live=false;
+const halted=()=>stopped||held||full.open||reply.open||document.hidden;
+function show(i){
+  if(i<0)i=0; if(i>=pages.length)return;
+  at=i;spent=0;
+  pages.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;bars.children[k].style.setProperty('--p',k<i?1:0)});
+}
+function tick(now){
+  const d=Math.min(now-last,100);last=now;
+  if(live&&!halted()){
+    const s=pages[at].dataset.s*1000; spent+=d;
+    bars.children[at].style.setProperty('--p',s?Math.min(spent/s,1):1);
+    if(s&&spent>=s)show(at+1);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function music(){if(muted||document.hidden||!song.dataset.go)song.pause();else song.play().catch(()=>{})}
+function begin(){if(live)return;live=true;stage.classList.remove('sealed');show(0);env.classList.add('gone')}
+$('#open').onclick=e=>{
+  e.currentTarget.hidden=true;song.dataset.go=1;music();
+  setTimeout(()=>env.classList.add('white'),4300);
+  const bail=setTimeout(()=>{if(!film.currentTime)begin()},4000);
+  film.onended=begin; film.onerror=begin;
+  film.play().then(()=>clearTimeout(bail)).catch(begin);
+  setTimeout(begin,13000);
+};
+function setStop(v){stopped=v;draw($('#pause'),v?'play':'pause');$('#pause').ariaLabel=v?'Play':'Pause'}
+setStop(false);draw($('#sound'),'on');
+$('#pause').onclick=()=>setStop(!stopped);
+$('#sound').onclick=()=>{muted=!muted;draw($('#sound'),muted?'off':'on');$('#sound').ariaLabel=muted?'Turn music on':'Turn music off';music()};
+for(const [b,step] of [[$('#prev'),-1],[$('#next'),1]]){
+  let t=0;
+  b.onpointerdown=()=>{t=performance.now();held=true};
+  b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{held=false};
+  b.onclick=e=>{if(e.detail===0||performance.now()-t<350)show(at+step)};
+  b.oncontextmenu=e=>e.preventDefault();
+}
+addEventListener('keydown',e=>{if(!live||full.open||reply.open)return;if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+document.addEventListener('visibilitychange',music);
+document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=full.querySelector('img');i.src=b.dataset.card;i.alt=b.dataset.alt;full.showModal()});
+$('#shut').onclick=()=>full.close();full.onclick=e=>{if(e.target!==$('#shut'))full.close()};
+// RSVP: opens WhatsApp with the reply written, to the number in data-wa
+const reply=$('#reply'), sends=[...document.querySelectorAll('.send')];
+$('#rsvp').onclick=()=>reply.showModal();
+$('#back').onclick=()=>reply.close();
+reply.querySelector('form').onsubmit=e=>{e.preventDefault();document.activeElement.blur()};
+sends.forEach(send=>send.onclick=e=>{
+  const n=$('#who').value.trim(), a=reply.querySelector('[name=a]:checked'), m=$('#note').value.trim();
+  $('#oops').textContent=!n?'Please add your name and surname':!a?'Please choose yes or no':'';if(!n||!a)$('#oops').scrollIntoView({block:'center'});
+  if(!n||!a){e.preventDefault();if(!n)$('#who').focus();return}
+  const t=(a.value==='yes'?'RSVP: YES':'RSVP: NO')+'\nName: '+n+'\n'+(a.value==='yes'?"I will be at Martin & Rethabile's wedding on 27 March 2027.":"Sorry, I can't make it to Martin & Rethabile's wedding on 27 March 2027.")+(m?'\nMessage: '+m:'');
+  send.href='https://wa.me/'+send.dataset.wa+'?text='+encodeURIComponent(t);
+});
+$('#again').onclick=()=>{setStop(false);show(0)};
+}
+</script>
+</body>
+</html>

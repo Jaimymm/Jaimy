@@ -78,7 +78,7 @@ dt{font:400 clamp(22px,3.6cqh,32px)/1 "Bodoni Moda",Didot,serif;text-align:right
 .lt i{font-style:normal;opacity:0;display:inline-block}
 .page.on .lt i{animation:ink 1.1s ease-out both;animation-delay:var(--d)}
 @keyframes ink{from{opacity:0;filter:blur(9px);transform:translateX(5px)}to{opacity:1;filter:none;transform:none}}
-#p-inv .to{margin-top:3cqh}.page.on#p-inv :is(.to,.nm){animation-delay:3.3s}.page.on#p-inv .nm{animation-delay:3.7s}#p-inv .nm{font:400 clamp(30px,min(5.6cqh,10cqw),52px)/1.3 "Pinyon Script",cursive}
+#p-inv .to{margin-top:3cqh}.page.on#p-inv :is(.to,.nm){animation-delay:2.7s}.page.on#p-inv .nm{animation-delay:3.1s}#p-inv .nm{font:400 clamp(30px,min(5.6cqh,10cqw),52px)/1.3 "Pinyon Script",cursive}
 /* collage */
 #p-col{grid-template-rows:minmax(0,1fr) 48cqh}
 .grid{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:6px;padding:calc(env(safe-area-inset-top) + 62px) 7cqw 6px;min-height:0;max-width:calc(52cqh*1.02);width:100%;margin:0 auto}
@@ -199,7 +199,7 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 const $=s=>document.querySelector(s), stage=$('#stage'), env=$('#env'), film=$('#film'), pages=[...document.querySelectorAll('.page')], bars=$('#bars'), full=$('#full');
 pages.forEach(p=>{bars.append(document.createElement('b'));p.inert=true;[...p.querySelectorAll('.words>*')].forEach((e,i)=>e.style.setProperty('--i',i))});
 // letters appear one by one, out of order, like ink settling
-{let n=0;document.querySelectorAll('.lt').forEach(p=>{const t=p.textContent;p.ariaLabel=t;p.setAttribute('role','text');p.innerHTML=[...t].map(c=>`<i aria-hidden="true" style="--d:${(1.5+n*.22+((n++*7)%11)*.07-n*.12).toFixed(2)}s">${c}</i>`).join('')})}
+{let n=0;document.querySelectorAll('.lt').forEach(p=>{const t=p.textContent;p.ariaLabel=t;p.setAttribute('role','text');p.innerHTML=[...t].map(c=>`<i aria-hidden="true" style="--d:${(.9+n*.22+((n++*7)%11)*.07-n*.12).toFixed(2)}s">${c}</i>`).join('')})}
 const icon={pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M7 4.5v15l12-7.500z"/>',on:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',off:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'};
 const draw=(b,k)=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon[k]+'</svg>';
 
@@ -207,8 +207,8 @@ const days=Math.ceil((Date.UTC(2027,2,27)-Date.now()-72e5)/864e5);
 $('#count').textContent=days>1?days+' days to go':days===1?'Tomorrow!':days===0?'Today!':'Thank you for celebrating with us';
 
 // iPhones need media in memory when a host does not serve byte ranges
-const song=new Audio(); song.loop=true; song.preload='auto'; song.src='song.mp3'; film.src='opening.mp4';
-for(const [m,u] of [[song,'song.mp3'],[film,'opening.mp4']]) fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.paused&&!m.currentTime)m.src=URL.createObjectURL(b)}).catch(()=>{});
+const song=new Audio(); song.loop=true; song.preload='auto'; song.src='song.mp3'; film.src='opening2.mp4';
+for(const [m,u] of [[song,'song.mp3'],[film,'opening2.mp4']]) fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.paused&&!m.currentTime)m.src=URL.createObjectURL(b)}).catch(()=>{});
 
 let at=-1,spent=0,last=0,stopped=false,held=false,muted=false,live=false;
 const halted=()=>stopped||held||full.open||reply.open||document.hidden;
@@ -231,7 +231,7 @@ function music(){if(muted||document.hidden||!song.dataset.go)song.pause();else s
 function begin(){if(live)return;live=true;stage.classList.remove('sealed');show(0);env.classList.add('gone')}
 $('#open').onclick=e=>{
   e.currentTarget.hidden=true;song.dataset.go=1;music();
-  setTimeout(()=>env.classList.add('white'),9300);
+  setTimeout(()=>env.classList.add('white'),7600);
   const bail=setTimeout(()=>{if(!film.currentTime)begin()},4000);
   film.onended=begin; film.onerror=begin;
   film.play().then(()=>clearTimeout(bail)).catch(begin);

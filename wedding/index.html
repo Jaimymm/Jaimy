@@ -89,6 +89,8 @@ dt{font:400 clamp(22px,3.6cqh,32px)/1 "Bodoni Moda",Didot,serif;text-align:right
 @keyframes up{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lt i,.grid img,#p-col .photo{opacity:1}}
 
+.priv{font-size:16px;line-height:1.4;color:var(--nude);margin-top:.6cqh}.priv b{font-weight:500}
+
 /* story controls */
 #bars{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;gap:4px}
 #bars b{flex:1;height:3px;border-radius:3px;background:#dfd5ca;overflow:hidden}#bars b::after{content:"";display:block;height:100%;background:var(--nude);transform-origin:0 0;transform:scaleX(var(--p,0))}
@@ -172,7 +174,8 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 
   <section class="page" data-s="0"><div class="words">
     <h2>Will you join us?</h2><p class="big">Kindly RSVP by 15 January 2027</p><p>One reply per guest</p>
-    <div class="acts"><button class="btn" id="rsvp">RSVP now</button><button class="btn line" id="again">Watch again</button></div></div>
+    <div class="acts"><button class="btn" id="rsvp">RSVP now</button><button class="btn line" id="again">Watch again</button></div>
+    <p class="priv"><b>Kindly do not share this invitation.</b><br>It is meant for you personally.</p></div>
     <div class="photo"><img src="rsvp.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
   <button class="nav" id="prev" aria-label="Previous page"></button><button class="nav" id="next" aria-label="Next page"></button>

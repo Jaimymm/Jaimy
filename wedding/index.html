@@ -105,6 +105,13 @@ dialog{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:
 dialog::backdrop{background:rgba(40,32,28,.94)}
 #full img{width:100%;height:calc(100% - 78px - env(safe-area-inset-bottom));object-fit:contain}
 #full button{background:#fff;color:var(--ink);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 15px);box-shadow:0 3px 16px rgba(0,0,0,.35)}
+#stay{overflow:auto;background:var(--paper);color:var(--ink)}
+#stay .in{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 28px);text-align:center}
+#stay h2{font-size:46px;outline:0;margin-bottom:10px}#stay h3{font:500 17px/1.3 Jost,system-ui,sans-serif;color:var(--nude);text-align:left;margin:26px 0 4px}
+#stay ul{list-style:none;margin:0;padding:0}#stay li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #dfd5ca;text-align:left}
+#stay li p{line-height:1.4}#stay li b{font-weight:500;font-size:18px}#stay li span{display:flex;gap:8px;flex:none}
+#stay li a{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:58px;padding:0 13px;border:1px solid #a8917c;border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+#stay .btn{width:100%;margin-top:22px}
 #reply{overflow:auto;background:var(--paper);color:var(--ink)}
 #reply form{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 24px 28px;display:grid;gap:13px;text-align:center}
 #reply h2{font-size:46px}
@@ -160,6 +167,11 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Aboo%20Tayob%20Hall%2C%2027%20Boekenhout%20Avenue%2C%20Mokopane">Get directions</a></div></div>
     <div class="photo"><img src="venue.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
+  <section class="page" data-s="9"><div class="words">
+    <h2>Where to stay</h2><div class="rule"></div><p class="big">Coming from far?</p><p>There are hotels and guest houses in Mokopane. Please book early.</p>
+    <div class="acts"><button class="btn" id="stays">See places to stay</button></div></div>
+    <div class="photo"><img src="gifts.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
+
   <section class="page" data-s="8"><div class="words">
     <h2>Order of the day</h2><div class="rule"></div>
     <dl><dt>10:00</dt><dd>Matrimony</dd><dt>12:00</dt><dd>Welcome drinks and snacks</dd><dt>13:00</dt><dd>Reception till late</dd></dl></div>
@@ -192,6 +204,29 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
   <div id="ctl"><button id="pause" aria-label="Pause"></button><button id="sound" aria-label="Turn music off"></button></div>
 </main>
 <dialog id="full" aria-label="Dress code"><img alt=""><button class="btn" id="shut">Close</button></dialog>
+<dialog id="stay" aria-labelledby="sh"><div class="in">
+  <h2 id="sh" tabindex="-1">Where to stay</h2>
+  <p>Please book directly with the hotel or guest house, and ask about the night of Saturday 27 March 2027.</p>
+  <h3>Hotels</h3>
+  <ul>
+    <li><p><b>Park Hotel Mokopane</b><br>4 Beitel Street<br>015 491 3101</p><span><a href="tel:+27154913101" aria-label="Call Park Hotel Mokopane">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Park%20Hotel%20Mokopane%2C%20Mokopane&amp;query_place_id=ChIJCzvAyc5Kxx4REVlVtbbir4k" aria-label="Map to Park Hotel Mokopane">Map</a></span></li>
+    <li><p><b>Oasis Hotel</b><br>1 Thabo Mbeki Drive<br>015 491 4124</p><span><a href="tel:+27154914124" aria-label="Call Oasis Hotel">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Oasis%20Hotel%2C%20Mokopane&amp;query_place_id=ChIJzwdNx8xKxx4RMwqWNtLWsZU" aria-label="Map to Oasis Hotel">Map</a></span></li>
+  </ul>
+  <h3>Guest houses in town</h3>
+  <ul>
+    <li><p><b>@Marula</b><br>94 Hooge Street<br>015 491 5236</p><span><a href="tel:+27154915236" aria-label="Call @Marula">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%40Marula%2C%20Mokopane&amp;query_place_id=ChIJ8wARhzq1wB4Rb4cAvr8jz-I" aria-label="Map to @Marula">Map</a></span></li>
+    <li><p><b>Tree Aloe Guest House</b><br>Rabe Street<br>082 552 1311</p><span><a href="tel:+27825521311" aria-label="Call Tree Aloe Guest House">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tree%20Aloe%20Guest%20House%2C%20Mokopane&amp;query_place_id=ChIJ5_alfwC1wB4Rrtcgz4_b2TI" aria-label="Map to Tree Aloe Guest House">Map</a></span></li>
+    <li><p><b>F&#x27;leur Guesthouse</b><br>13 Gemsbok Street<br>071 623 6471</p><span><a href="tel:+27716236471" aria-label="Call F&#x27;leur Guesthouse">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=F%27leur%20Guesthouse%2C%20Mokopane&amp;query_place_id=ChIJEeURgGe1wB4R1KTvuKX4KwQ" aria-label="Map to F&#x27;leur Guesthouse">Map</a></span></li>
+    <li><p><b>Platinum House</b><br>4 Totius Street<br>015 491 3510</p><span><a href="tel:+27154913510" aria-label="Call Platinum House">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Platinum%20House%2C%20Mokopane&amp;query_place_id=ChIJS_22nxe1wB4RNUekmTApLTk" aria-label="Map to Platinum House">Map</a></span></li>
+    <li><p><b>Anlou Guesthouse</b><br>16 Cobalt Street<br>015 491 8427</p><span><a href="tel:+27154918427" aria-label="Call Anlou Guesthouse">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Anlou%20Guesthouse%2C%20Mokopane&amp;query_place_id=ChIJNf6zPR21wB4RNdo188GQsxo" aria-label="Map to Anlou Guesthouse">Map</a></span></li>
+    <li><p><b>Oryx Bed and Breakfast</b><br>24 Mogol Street<br>076 211 2981</p><span><a href="tel:+27762112981" aria-label="Call Oryx Bed and Breakfast">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Oryx%20Bed%20and%20Breakfast%2C%20Mokopane&amp;query_place_id=ChIJqwuOv5W1wB4RpToLpFIveuU" aria-label="Map to Oryx Bed and Breakfast">Map</a></span></li>
+  </ul>
+  <h3>Bush lodge, about 30 minutes' drive</h3>
+  <ul>
+    <li><p><b>Lichenry Bush Lodge</b><br>Off the R101, Sterkrivier<br>078 279 5056</p><span><a href="tel:+27782795056" aria-label="Call Lichenry Bush Lodge">Call</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lichenry%20Bush%20Lodge%2C%20Mokopane&amp;query_place_id=ChIJHeOpa8yzwB4RdGwRSayrsCM" aria-label="Map to Lichenry Bush Lodge">Map</a></span></li>
+  </ul>
+  <button type="button" class="btn line" id="unstay">Back</button>
+</div></dialog>
 <dialog id="reply" aria-labelledby="rh"><form novalidate>
   <h2 id="rh">Will you join us?</h2>
   <div class="step" id="ask">
@@ -246,7 +281,7 @@ const song=new Audio(); song.loop=true; song.preload='auto'; song.src='song3.mp3
 for(const [m,u] of [[song,'song3.mp3'],[film,'opening2.mp4']]) fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.paused&&!m.currentTime)m.src=URL.createObjectURL(b)}).catch(()=>{});
 
 let at=-1,spent=0,last=0,stopped=false,held=false,muted=false,live=false;
-const halted=()=>stopped||held||full.open||reply.open||document.hidden;
+const halted=()=>stopped||held||full.open||reply.open||stay.open||document.hidden;
 function show(i){
   if(i<0)i=0; if(i>=pages.length)return;
   at=i;spent=0;
@@ -283,10 +318,13 @@ for(const [b,step] of [[$('#prev'),-1],[$('#next'),1]]){
   b.onclick=e=>{if(e.detail===0||performance.now()-t<350)show(at+step)};
   b.oncontextmenu=e=>e.preventDefault();
 }
-addEventListener('keydown',e=>{if(!live||full.open||reply.open)return;if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+addEventListener('keydown',e=>{if(!live||full.open||reply.open||stay.open)return;if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
 document.addEventListener('visibilitychange',music);
 document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=full.querySelector('img');i.src=b.dataset.card;i.alt=b.dataset.alt;full.showModal()});
 $('#shut').onclick=()=>full.close();full.onclick=e=>{if(e.target!==$('#shut'))full.close()};
+const stay=$('#stay');
+$('#stays').onclick=()=>{stay.showModal();stay.scrollTop=0;$('#sh').focus({preventScroll:true})};
+$('#unstay').onclick=()=>stay.close();
 // RSVP: opens WhatsApp with the reply written, first to one number and then the other. One reply per phone.
 // Opening the page with ?newrsvp clears the saved reply on that phone.
 const reply=$('#reply'), KEY='mr-rsvp', FIRST='27820573365';

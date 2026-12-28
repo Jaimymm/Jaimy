@@ -67,6 +67,28 @@ dt{font:400 clamp(22px,3.6cqh,32px)/1 "Bodoni Moda",Didot,serif;text-align:right
 .cards img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;border-radius:10px;box-shadow:0 4px 18px rgba(80,60,45,.18)}
 .cards .btn{width:100%}
 
+/* cordially invited */
+#p-inv{grid-template-rows:minmax(0,1fr)}
+#p-inv .words{gap:0;padding-bottom:max(5cqh,env(safe-area-inset-bottom))}
+#bf{width:min(66cqw,38cqh);margin-bottom:4cqh}
+.page.on #bf{animation:land 2.6s cubic-bezier(.25,.7,.25,1) both!important}
+@keyframes land{0%{opacity:0;transform:translate(26cqw,46cqh) scale(.22) rotate(24deg)}25%{opacity:1}60%{transform:translate(-9cqw,9cqh) scale(.78) rotate(-13deg)}100%{opacity:1;transform:none}}
+#p-inv .lt{font:400 clamp(19px,3.3cqh,30px)/1.5 "Bodoni Moda",Didot,serif;letter-spacing:.16em;text-indent:.16em;color:var(--nude);text-transform:uppercase}
+#p-inv .lt.b{font-size:clamp(34px,min(7cqh,12.2cqw),64px);line-height:1.25;letter-spacing:.06em;text-indent:.06em;color:var(--ink)}
+.lt i{font-style:normal;opacity:0;display:inline-block}
+.page.on .lt i{animation:ink 1.1s ease-out both;animation-delay:var(--d)}
+@keyframes ink{from{opacity:0;filter:blur(9px);transform:translateX(5px)}to{opacity:1;filter:none;transform:none}}
+#p-inv .to{margin-top:3cqh}.page.on#p-inv :is(.to,.nm){animation-delay:3.3s}.page.on#p-inv .nm{animation-delay:3.7s}#p-inv .nm{font:400 clamp(30px,min(5.6cqh,10cqw),52px)/1.3 "Pinyon Script",cursive}
+/* collage */
+#p-col{grid-template-rows:minmax(0,1fr) 48cqh}
+.grid{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:6px;padding:calc(env(safe-area-inset-top) + 62px) 7cqw 6px;min-height:0;max-width:calc(52cqh*1.02);width:100%;margin:0 auto}
+.grid img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:0;box-shadow:0 5px 18px rgba(60,45,35,.16)}
+.page.on .grid img{animation:fly 1.25s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--d)}
+@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.12)}35%{opacity:1}to{opacity:1;transform:none}}
+#p-col .photo{opacity:0}.page.on#p-col .photo{animation:up 1.4s cubic-bezier(.2,.75,.2,1) .15s both}
+@keyframes up{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lt i,.grid img,#p-col .photo{opacity:1}}
+
 /* story controls */
 #bars{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;gap:4px}
 #bars b{flex:1;height:3px;border-radius:3px;background:#dfd5ca;overflow:hidden}#bars b::after{content:"";display:block;height:100%;background:var(--nude);transform-origin:0 0;transform:scaleX(var(--p,0))}
@@ -101,6 +123,20 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <button id="open"><i></i><span>Tap the bow to open</span></button>
   </div>
 
+  <section class="page" id="p-inv" data-s="8"><div class="words">
+    <img id="bf" src="butterfly.webp" alt="" width="520" height="455">
+    <p class="lt">You're</p><p class="lt b">cordially</p><p class="lt">invited</p>
+    <p class="it to">to the wedding of</p><p class="nm">Martin &amp; Rethabile</p></div></section>
+
+  <section class="page" id="p-col" data-s="7">
+    <div class="grid">
+      <img src="c1.jpg" alt="Martin and Rethabile walking arm in arm in traditional dress" style="--d:.5s;--x:-70cqw;--y:-12cqh;--r:-14deg">
+      <img src="c2.jpg" alt="Rethabile showing her ring beside Martin" style="--d:.95s;--x:70cqw;--y:-10cqh;--r:13deg">
+      <img src="c3.jpg" alt="Martin and Rethabile in each other's arms at the proposal" style="--d:1.4s;--x:-70cqw;--y:14cqh;--r:11deg">
+      <img src="c4.jpg" alt="Martin and Rethabile smiling at each other" style="--d:1.85s;--x:70cqw;--y:14cqh;--r:-12deg">
+    </div>
+    <div class="photo"><img src="kiss.jpg" alt="Martin and Rethabile kissing, with a bouquet of roses"><p>Martin &amp; Rethabile</p></div></section>
+
   <section class="page" data-s="7"><div class="words">
     <p class="it">Together with our families</p><div class="rule"></div>
     <p class="big">we joyfully request the honour of your presence at our wedding</p>
@@ -108,9 +144,9 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <div class="photo"><img src="welcome.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
   <section class="page" data-s="8"><div class="words">
-    <p class="big">Saturday</p><p class="num">27</p><p class="big">March 2027 at 11:00</p>
+    <p class="big">Saturday</p><p class="num">27</p><p class="big">March 2027 at 10:00</p>
     <p class="it" id="count"></p>
-    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Martin%20%26%20Rethabile%27s%20wedding&amp;dates=20270327T090000Z/20270327T215900Z&amp;location=Aboo%20Tayob%20Hall%2C%2027%20Boekenhout%20Avenue%2C%20Mokopane&amp;details=11%3A00%20Matrimony%0A12%3A00%20Welcome%20drinks%20and%20snacks%0A13%3A00%20Reception%20till%20late">Add to calendar</a></div></div>
+    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Martin%20%26%20Rethabile%27s%20wedding&amp;dates=20270327T080000Z/20270327T215900Z&amp;location=Aboo%20Tayob%20Hall%2C%2027%20Boekenhout%20Avenue%2C%20Mokopane&amp;details=10%3A00%20Matrimony%0A12%3A00%20Welcome%20drinks%20and%20snacks%0A13%3A00%20Reception%20till%20late">Add to calendar</a></div></div>
     <div class="photo"><img src="date.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
   <section class="page" data-s="8"><div class="words">
@@ -120,7 +156,7 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 
   <section class="page" data-s="8"><div class="words">
     <h2>Order of the day</h2><div class="rule"></div>
-    <dl><dt>11:00</dt><dd>Matrimony</dd><dt>12:00</dt><dd>Welcome drinks and snacks</dd><dt>13:00</dt><dd>Reception till late</dd></dl></div>
+    <dl><dt>10:00</dt><dd>Matrimony</dd><dt>12:00</dt><dd>Welcome drinks and snacks</dd><dt>13:00</dt><dd>Reception till late</dd></dl></div>
     <div class="photo"><img src="order.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
   <section class="page" id="p-dress" data-s="11"><div class="words">
@@ -162,6 +198,8 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 {
 const $=s=>document.querySelector(s), stage=$('#stage'), env=$('#env'), film=$('#film'), pages=[...document.querySelectorAll('.page')], bars=$('#bars'), full=$('#full');
 pages.forEach(p=>{bars.append(document.createElement('b'));p.inert=true;[...p.querySelectorAll('.words>*')].forEach((e,i)=>e.style.setProperty('--i',i))});
+// letters appear one by one, out of order, like ink settling
+{let n=0;document.querySelectorAll('.lt').forEach(p=>{const t=p.textContent;p.ariaLabel=t;p.setAttribute('role','text');p.innerHTML=[...t].map(c=>`<i aria-hidden="true" style="--d:${(1.5+n*.22+((n++*7)%11)*.07-n*.12).toFixed(2)}s">${c}</i>`).join('')})}
 const icon={pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M7 4.5v15l12-7.500z"/>',on:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',off:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'};
 const draw=(b,k)=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon[k]+'</svg>';
 

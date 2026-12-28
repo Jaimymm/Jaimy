@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <title>Martin &amp; Rethabile</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="You are invited. Tap to open.">
+<meta name="description" content="You are invited. Tap the bow to open.">
 <meta property="og:title" content="Martin &amp; Rethabile">
-<meta property="og:description" content="You are invited. Tap to open.">
+<meta property="og:description" content="You are invited. Tap the bow to open.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaimymm.github.io/Jaimy/wedding/">
-<meta property="og:image" content="https://jaimymm.github.io/Jaimy/wedding/preview.jpg">
+<meta property="og:image" content="https://jaimymm.github.io/Jaimy/wedding/preview3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
 <style>
-:root{color-scheme:light;--paper:#fefdfb;--ink:#2e2b2d;--nude:#775d47;--gold:#c4a37c;--wall:#e6e2e5}
+:root{color-scheme:light;--paper:#fefdfb;--ink:#2e2b2d;--nude:#775d47;--gold:#c4a37c;--wall:#eee9e2}
 *{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{background:#efe4d8;color:var(--ink);font:400 17px/1.45 Jost,system-ui,sans-serif;display:grid;place-items:center}
@@ -31,11 +31,11 @@ button,a.btn{font:500 17px/1 Jost,system-ui,sans-serif;cursor:pointer}
 /* envelope */
 #env{position:absolute;inset:0;z-index:5;background:var(--wall);transition:opacity .8s,background-color 1s}
 #env.white{background:var(--paper)}#env.gone{opacity:0;pointer-events:none}
-#env img,#env video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+#env img,#env video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #env.white img{opacity:0}
 #open{position:absolute;inset:0;width:100%;border:0;background:none;color:var(--ink)}
-#open span{position:absolute;left:50%;bottom:max(5cqh,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.88);border-radius:99px;padding:15px 26px;animation:nudge 1.9s ease-in-out infinite}
-#open i{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff;animation:ring 1.9s ease-out infinite}
+#open span{position:absolute;left:50%;bottom:max(5cqh,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.88);border-radius:99px;padding:13px 24px;box-shadow:0 2px 14px rgba(90,70,50,.14);animation:nudge 1.9s ease-in-out infinite}
+#open i{position:absolute;left:50%;top:44.6%;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff;animation:ring 1.9s ease-out infinite}
 @keyframes nudge{50%{transform:translate(-50%,-6px)}}
 @keyframes ring{from{transform:scale(.6);opacity:.95}to{transform:scale(1.7);opacity:0}}
 
@@ -96,7 +96,7 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 <body>
 <main id="stage" class="sealed">
   <div id="env">
-    <img src="envelope.jpg" alt="Cream envelope tied with a white satin bow, addressed Martin and Rethabile">
+    <img src="opening.jpg" alt="Ivory envelope with embossed roses and leaves, tied with a white silk bow, addressed Martin and Rethabile">
     <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
     <button id="open"><i></i><span>Tap the bow to open</span></button>
   </div>
@@ -169,8 +169,8 @@ const days=Math.ceil((Date.UTC(2027,2,27)-Date.now()-72e5)/864e5);
 $('#count').textContent=days>1?days+' days to go':days===1?'Tomorrow!':days===0?'Today!':'Thank you for celebrating with us';
 
 // iPhones need media in memory when a host does not serve byte ranges
-const song=new Audio(); song.loop=true; song.preload='auto'; song.src='song.mp3'; film.src='envelope.mp4';
-for(const [m,u] of [[song,'song.mp3'],[film,'envelope.mp4']]) fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.paused&&!m.currentTime)m.src=URL.createObjectURL(b)}).catch(()=>{});
+const song=new Audio(); song.loop=true; song.preload='auto'; song.src='song.mp3'; film.src='opening.mp4';
+for(const [m,u] of [[song,'song.mp3'],[film,'opening.mp4']]) fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.paused&&!m.currentTime)m.src=URL.createObjectURL(b)}).catch(()=>{});
 
 let at=-1,spent=0,last=0,stopped=false,held=false,muted=false,live=false;
 const halted=()=>stopped||held||full.open||reply.open||document.hidden;
@@ -193,11 +193,11 @@ function music(){if(muted||document.hidden||!song.dataset.go)song.pause();else s
 function begin(){if(live)return;live=true;stage.classList.remove('sealed');show(0);env.classList.add('gone')}
 $('#open').onclick=e=>{
   e.currentTarget.hidden=true;song.dataset.go=1;music();
-  setTimeout(()=>env.classList.add('white'),4300);
+  setTimeout(()=>env.classList.add('white'),9300);
   const bail=setTimeout(()=>{if(!film.currentTime)begin()},4000);
   film.onended=begin; film.onerror=begin;
   film.play().then(()=>clearTimeout(bail)).catch(begin);
-  setTimeout(begin,13000);
+  setTimeout(begin,18000);
 };
 function setStop(v){stopped=v;draw($('#pause'),v?'play':'pause');$('#pause').ariaLabel=v?'Play':'Pause'}
 setStop(false);draw($('#sound'),'on');

@@ -118,7 +118,7 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
 #reply .c:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
 #reply .step{display:grid;gap:13px}#reply .step[hidden]{display:none}#reply .step b{font-weight:700}#reply .big{outline:0;margin-top:8px}
 #reply .redo a{display:inline-block;padding:9px 4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-#oops{color:#a3262a;min-height:1.45em}
+.err,#oops{color:#a3262a;min-height:1.45em}
 </style>
 </head>
 <body>
@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <div class="photo"><img src="date.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
   <section class="page" data-s="0"><div class="words">
-    <h2>Will you join us?</h2><p class="big">Kindly RSVP by 15 January 2027</p><p>One reply per guest</p>
+    <h2>Will you join us?</h2><p class="big">Kindly RSVP by 15 January 2027</p><p>You are welcome to bring a plus one</p>
     <div class="acts"><button class="btn" id="rsvp">RSVP now</button><button class="btn line" id="again">Watch again</button></div>
     <p class="priv"><b>Kindly do not share this invitation.</b><br>It is meant for you personally.</p></div>
     <div class="photo"><img src="rsvp.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
@@ -199,6 +199,10 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <fieldset><legend>Your answer</legend>
       <label class="c"><input type="radio" name="a" value="yes">Yes, I will be there</label>
       <label class="c"><input type="radio" name="a" value="no">Sorry, I can't make it</label></fieldset>
+    <div class="step" id="pq" hidden><fieldset><legend>Are you bringing a plus one?</legend>
+      <label class="c"><input type="radio" name="p" value="no">No, just me</label>
+      <label class="c"><input type="radio" name="p" value="yes">Yes, I'm bringing a plus one</label></fieldset>
+      <label class="f" id="pf" hidden>Your plus one's name and surname<input type="text" id="pn" autocomplete="off" maxlength="80"></label></div>
     <label class="f">A message for us (optional)<input type="text" id="note" maxlength="200"></label>
     <p id="oops" role="alert"></p>
     <p><b>You can only reply once</b>, so please check your answer. It goes to both of us, in two quick taps.</p>
@@ -214,6 +218,12 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
   <div class="step" id="done" hidden>
     <p class="big" tabindex="-1">Thank you<span id="tn"></span></p>
     <p id="ta"></p>
+    <div class="step" id="late" hidden>
+      <p>You are welcome to bring a plus one. If you are, please add their name.</p>
+      <label class="f">Your plus one's name and surname<input type="text" id="ln" autocomplete="off" maxlength="80"></label>
+      <p id="oops2" class="err" role="alert"></p>
+      <a class="btn send" id="addp" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">Send my plus one on WhatsApp</a>
+    </div>
     <p>You have already replied, so there is nothing more to do. If your plans change, please message us on WhatsApp.</p>
     <p class="redo">Message didn't send? Send it again to<br><a class="send" data-wa="27820573365" target="_blank" rel="noopener" href="https://wa.me/27820573365">082 057 3365</a> or <a class="send" data-wa="27715177619" target="_blank" rel="noopener" href="https://wa.me/27715177619">071 517 7619</a></p>
   </div>
@@ -287,23 +297,39 @@ function step(){
   const k=!mine?'ask':mine.both?'done':'two';
   for(const id of ['ask','two','done'])$('#'+id).hidden=id!==k;
   $('#rh').textContent=k==='ask'?'Will you join us?':'Your RSVP';
-  $('#rsvp').textContent=k==='ask'?'RSVP now':k==='two'?'Finish my RSVP':'RSVP sent';
-  if(mine){$('#tn').textContent=', '+mine.n;$('#ta').textContent=mine.a==='yes'?'You said: Yes, I will be there.':"You said: Sorry, I can't make it."}
+  const add=k==='done'&&mine.a==='yes'&&mine.p===undefined;$('#late').hidden=!add;
+  $('#rsvp').textContent=k==='ask'?'RSVP now':k==='two'?'Finish my RSVP':add?'Add a plus one':'RSVP sent';
+  if(mine){$('#tn').textContent=', '+mine.n;$('#ta').textContent=mine.a==='yes'?(mine.p?'You and '+mine.p+' will be there.':'You said: Yes, I will be there.'):"You said: Sorry, I can't make it."}
   if(reply.open){reply.scrollTop=0;if(k!=='ask')$('#'+k+' .big').focus({preventScroll:true})}
 }
 step();
 $('#rsvp').onclick=()=>{reply.showModal();step()};
 $('#back').onclick=()=>reply.close();
 reply.querySelector('form').onsubmit=e=>{e.preventDefault();document.activeElement.blur()};
+const picked=k=>reply.querySelector('[name='+k+']:checked')?.value;
+reply.querySelectorAll('[type=radio]').forEach(r=>r.onchange=()=>{$('#pq').hidden=picked('a')!=='yes';$('#pf').hidden=picked('p')!=='yes';$('#oops').textContent=''});
+function words({n,a,m,p,late}){
+  const day="Martin & Rethabile's wedding on 27 March 2027.";
+  if(late)return 'RSVP: PLUS ONE\nName: '+n+'\nPlus one: '+p+'\nWe will both be at '+day;
+  return (a==='yes'?'RSVP: YES':'RSVP: NO')+'\nName: '+n+(a==='yes'&&p!==undefined?'\nPlus one: '+(p||'No'):'')+'\n'+(a==='yes'?(p?'We will both be at ':'I will be at '):"Sorry, I can't make it to ")+day+(m?'\nMessage: '+m:'');
+}
 reply.querySelectorAll('.send').forEach(send=>send.onclick=e=>{
+  const stop=(box,t,f)=>{e.preventDefault();$(box).textContent=t;$(box).scrollIntoView({block:'center'});if(f)$(f).focus()};
   if(!mine){
-    const n=$('#who').value.trim(), a=reply.querySelector('[name=a]:checked');
-    $('#oops').textContent=!n?'Please add your name and surname':!a?'Please choose yes or no':'';
-    if(!n||!a){e.preventDefault();$('#oops').scrollIntoView({block:'center'});if(!n)$('#who').focus();return}
-    mine={n,a:a.value,m:$('#note').value.trim()};
+    const n=$('#who').value.trim(), a=picked('a'), pick=picked('p'), pn=$('#pn').value.trim();
+    if(!n)return stop('#oops','Please add your name and surname','#who');
+    if(!a)return stop('#oops','Please choose yes or no');
+    if(a==='yes'&&!pick)return stop('#oops','Please tell us if you are bringing a plus one');
+    if(a==='yes'&&pick==='yes'&&!pn)return stop('#oops',"Please add your plus one's name and surname",'#pn');
+    $('#oops').textContent='';
+    mine={n,a,m:$('#note').value.trim(),p:a==='yes'&&pick==='yes'?pn:''};
+  }else if(send.id==='addp'){
+    const pn=$('#ln').value.trim();
+    if(!pn)return stop('#oops2',"Please add your plus one's name and surname",'#ln');
+    $('#oops2').textContent='';
+    mine.p=pn;mine.late=true;mine.both=false;
   }
-  const {n,a,m}=mine;
-  send.href='https://wa.me/'+send.dataset.wa+'?text='+encodeURIComponent((a==='yes'?'RSVP: YES':'RSVP: NO')+'\nName: '+n+'\n'+(a==='yes'?"I will be at Martin & Rethabile's wedding on 27 March 2027.":"Sorry, I can't make it to Martin & Rethabile's wedding on 27 March 2027.")+(m?'\nMessage: '+m:''));
+  send.href='https://wa.me/'+send.dataset.wa+'?text='+encodeURIComponent(words(mine));
   if(send.dataset.wa!==FIRST)mine.both=true;
   keep();setTimeout(step,600);
 });

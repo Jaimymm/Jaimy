@@ -63,9 +63,11 @@ dt{font:400 clamp(22px,3.6cqh,32px)/1 "Bodoni Moda",Didot,serif;text-align:right
 #p-dress{grid-template-rows:auto minmax(0,1fr)}
 #p-dress .words{padding-bottom:8px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 16px max(22px,env(safe-area-inset-bottom));position:relative;z-index:4}
-.cards button{border:0;padding:0;background:none;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;color:var(--ink);height:100%}
+.cards button{border:0;padding:0;background:none;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:9px;color:var(--ink);height:100%;min-height:0}
 .cards img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;border-radius:10px;box-shadow:0 4px 18px rgba(80,60,45,.18)}
 .cards .btn{width:100%}
+.sw{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 5px;margin:0 auto;max-width:calc(6*min(4.4cqw,21px) + 25px + 1px)}.cards button+button .sw{max-width:calc(5*min(4.4cqw,21px) + 20px + 1px)}.sw i{width:min(4.4cqw,21px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,45,35,.14)}
+.how{max-width:34ch;line-height:1.35;text-wrap:balance}.how b{font-weight:500}#p-dress .words{gap:1.1cqh}#p-dress .cards{grid-template-rows:minmax(0,1fr)}
 
 /* cordially invited */
 #p-inv{grid-template-rows:minmax(0,1fr)}
@@ -161,11 +163,12 @@ dialog::backdrop{background:rgba(40,32,28,.94)}
     <dl><dt>10:00</dt><dd>Matrimony</dd><dt>12:00</dt><dd>Welcome drinks and snacks</dd><dt>13:00</dt><dd>Reception till late</dd></dl></div>
     <div class="photo"><img src="order.jpg" alt=""><p>Martin &amp; Rethabile</p></div></section>
 
-  <section class="page" id="p-dress" data-s="11"><div class="words">
-    <h2>We want drama!</h2><p class="big">Black tie, Met Gala style</p><p>Tap a card to see it in full</p></div>
+  <section class="page" id="p-dress" data-s="14"><div class="words">
+    <h2>Our theme</h2><p class="big">Black tie, Met Gala style</p><p class="it">We want drama!</p>
+    <p class="how">See the theme below and <b>pick your outfit from these colours</b>.<br>Tap a card to see it in full.</p></div>
     <div class="cards">
-      <button data-card="ladies.jpg" data-alt="Dress code for the ladies"><img src="ladies.jpg" alt=""><span class="btn">Ladies</span></button>
-      <button data-card="gentlemen.jpg" data-alt="Dress code for the gentlemen"><img src="gentlemen.jpg" alt=""><span class="btn">Gentlemen</span></button>
+      <button data-card="ladies2.jpg" data-alt="The theme for the ladies. Pick your outfit from blush, pink, rose, butter, sage, sky blue, olive lime, chocolate, bronze, champagne, silver or black"><img src="ladies2.jpg" alt=""><span class="sw" aria-hidden="true"><i style="background:#ecc9c4"></i><i style="background:#f0a0c4"></i><i style="background:#c98d9b"></i><i style="background:#ecd68c"></i><i style="background:#cfdccb"></i><i style="background:#a9d3ea"></i><i style="background:#a9b72c"></i><i style="background:#4a2a20"></i><i style="background:#a26a1c"></i><i style="background:#b39b7a"></i><i style="background:#b3bec8"></i><i style="background:#141315"></i></span><span class="btn">Ladies</span></button>
+      <button data-card="gentlemen2.jpg" data-alt="The theme for the gentlemen. Black is our first choice, or pick navy, teal, sage, grey, taupe, tan, brown or plum"><img src="gentlemen2.jpg" alt=""><span class="sw" aria-hidden="true"><i style="background:#141315"></i><i style="background:#1c1d3c"></i><i style="background:#28536b"></i><i style="background:#8f9a72"></i><i style="background:#5f6168"></i><i style="background:#8d8079"></i><i style="background:#7b5a33"></i><i style="background:#4f3a35"></i><i style="background:#40293f"></i></span><span class="btn">Gentlemen</span></button>
     </div></section>
 
   <section class="page" data-s="6"><div class="words">

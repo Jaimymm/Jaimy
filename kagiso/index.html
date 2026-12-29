@@ -125,7 +125,7 @@ button{font:inherit}
 <section class="scene" id="s3" aria-live="polite">
  <div id="pin">
   <div class="pn">KAGISO</div>
-  <div class="pl">MY WINGMAN FOR THE BIG DAY.</div>
+  <div class="pl">FROM BROTHER-IN-LAW TO GROOMSMAN.</div>
   <div class="prule"></div>
   <div class="pw">WILL YOU BE MY</div>
   <h1 class="pg" aria-label="Will you be my groomsman?"><span>G</span><span>R</span><span>O</span><span>O</span><span>M</span><span>S</span><span>M</span><span>A</span><span>N</span><span>?</span></h1>
@@ -205,7 +205,7 @@ button{font:inherit}
  // letter reveal order
  const order=[3,7,0,5,9,1,8,4,2,6];
  [...document.querySelectorAll('.pg span')].forEach((s,i)=>s.style.transitionDelay=(1.7+order.indexOf(i)*.16).toFixed(2)+'s');
- const LINE="Kagiso, I’ve got a question for you…";let busy=false,timers=[];
+ const LINE="Kagiso, soon we’ll be brothers…";let busy=false,timers=[];
  const later=(f,ms)=>timers.push(setTimeout(f,ms));
  const music=()=>{};
  const showPoster=()=>{s3.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>s3.classList.add('play')));rep.classList.add('on')};

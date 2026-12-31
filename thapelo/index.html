@@ -98,6 +98,20 @@ button{font:inherit}
 .ctl.on{display:flex}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 @media (max-height:720px){.msg{font-size:17px;margin-top:10px}.q{margin-top:14px}.acts{margin-top:14px}.sign{margin-top:8px;font-size:24px}}
+/* song */
+.mus{position:fixed;z-index:45;right:14px;top:calc(56px + env(safe-area-inset-top));display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(212,173,90,.7);background:rgba(20,14,10,.82);color:var(--gold2);font:600 12px "Cinzel",serif;letter-spacing:.14em;cursor:pointer;box-shadow:0 0 0 0 rgba(212,173,90,.5);animation:mring 2s ease-out infinite}
+.mus.on{display:flex}.mus.quiet{animation:none}
+.mus .nt{font-size:18px;display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes mring{70%{box-shadow:0 0 0 12px rgba(212,173,90,0)}100%{box-shadow:0 0 0 0 rgba(212,173,90,0)}}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-8deg)}}
+.mus:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.panel{position:fixed;z-index:46;left:50%;top:calc(108px + env(safe-area-inset-top));width:min(380px,calc(100vw - 28px));transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;
+ padding:12px 12px 10px;border-radius:18px;background:rgba(18,12,9,.95);box-shadow:0 0 0 1.5px var(--gold),0 18px 40px rgba(0,0,0,.7)}
+.panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.panel .ph{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font:600 11px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
+.panel .x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:#e8d9bd;font-size:18px}
+.panel .x:focus-visible{outline:2px solid var(--cream)}
+.am{display:block;width:100%;height:175px;border:0;border-radius:12px;overflow:hidden;background:transparent}
 </style>
 </head>
 <body>
@@ -131,6 +145,11 @@ button{font:inherit}
   <a class="wa" id="wa" href="#">REPLY ON WHATSAPP</a>
  </section>
 </div>
+<button class="mus" id="mus" aria-label="Play our song" aria-expanded="false"><span class="nt">♪</span>OUR SONG</button>
+<div class="panel" id="panel" role="dialog" aria-label="Our song">
+ <div class="ph"><span>♪ TAP PLAY · LA MEZCLA</span><button class="x" id="px" aria-label="Hide player">✕</button></div>
+ <iframe class="am" id="am" title="La Mezcla (feat. Totó La Momposina) by Michel Cleis on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" data-src="https://embed.music.apple.com/za/album/la-mezcla-feat-tot%C3%B3-la-momposina/1617050886?i=1617050887&amp;theme=dark"></iframe>
+</div>
 <button class="ctl" id="rep" aria-label="Play again">↺</button>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
@@ -145,6 +164,11 @@ button{font:inherit}
   for(let x=0;x<=W;x+=W/Math.round(W/step))add(x,0);for(let y=H/Math.round(H/step);y<H;y+=H/Math.round(H/step))add(W,y);
   for(let x=W;x>=0;x-=W/Math.round(W/step))add(x,H);for(let y=H-H/Math.round(H/step);y>0;y-=H/Math.round(H/step))add(0,y);b.innerHTML=s};
  placeBulbs();addEventListener('resize',placeBulbs);document.fonts&&document.fonts.ready.then(placeBulbs);
+ const mus=$('mus'),panel=$('panel'),am=$('am');
+ const showP=v=>{panel.classList.toggle('show',v);mus.setAttribute('aria-expanded',v);if(v){mus.classList.add('quiet');if(!am.src)am.src=am.dataset.src}};
+ mus.addEventListener('click',()=>showP(!panel.classList.contains('show')));
+ $('px').addEventListener('click',()=>showP(false));
+ $('mic').addEventListener('click',()=>{am.src=am.dataset.src;setTimeout(()=>mus.classList.add('on'),1800)});
  $('mic').addEventListener('click',()=>{stage.classList.add('open');rep.classList.add('on');setTimeout(placeBulbs,1700)});
  // runaway no
  const lines=['NO','NICE TRY 😂','NOT TODAY','THE MIC CHOSE YOU','JUST SAY YES 🎤'];let n=0,last=0;

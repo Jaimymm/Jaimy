@@ -22,7 +22,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:500 19px/1.55 "Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button{font:inherit}
 /* linen + dappled light */
@@ -52,66 +51,66 @@ button{font:inherit}
 .hint{position:absolute;left:0;right:0;bottom:-54px;font:italic 500 18px "Cormorant Garamond",serif;color:var(--soft);animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.4}}
 
-/* page */
-main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:56px 24px 60px;text-align:center}
-.rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease}
-.rv.on{opacity:1;transform:none}
-.kick{margin:0;font:600 12px "Cinzel",serif;letter-spacing:.5em;color:var(--soft)}
-h1{margin:6px 0 0;font:400 clamp(82px,25vw,118px)/1 "Pinyon Script",cursive;color:var(--ink);font-weight:400}
-.with{margin:4px 0 0;font:italic 500 21px "Cormorant Garamond",serif;color:var(--soft)}
-.with b{font:600 14px "Cinzel",serif;letter-spacing:.22em;color:var(--ink);font-style:normal;display:block;margin-top:6px}
-.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto;color:var(--gold);font-size:13px}
-.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.orn::after{transform:scaleX(-1)}
-.lead{margin:0 auto;max-width:410px;font-size:21px;line-height:1.6}
+/* page: one screen, no scrolling */
+html,body{height:100%;overflow:hidden}
+main{position:relative;z-index:1;height:100vh;height:100dvh;max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(14px + env(safe-area-inset-bottom));
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+.opened2 .rv{opacity:1;transform:none}
+.opened2 .rv:nth-child(2){transition-delay:.15s}.opened2 .rv:nth-child(3){transition-delay:.3s}.opened2 .rv:nth-child(4){transition-delay:.5s}
+.opened2 .rv:nth-child(5){transition-delay:.7s}.opened2 .rv:nth-child(6){transition-delay:.9s}.opened2 .rv:nth-child(7){transition-delay:1.1s}
+.top{line-height:1}
+.kick{margin:0;font:600 11px "Cinzel",serif;letter-spacing:.5em;color:var(--soft)}
+h1{margin:2px 0 0;font:400 clamp(58px,11vh,96px)/1 "Pinyon Script",cursive;color:var(--ink)}
+.with{margin:2px 0 0;font:600 12px "Cinzel",serif;letter-spacing:.24em;color:var(--ink)}
+.with i{font:italic 500 17px "Cormorant Garamond",serif;letter-spacing:0;color:var(--soft);margin-right:6px}
+.vibe{display:inline-block;margin:10px 0 0;padding:6px 14px 5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);font:600 10px "Cinzel",serif;letter-spacing:.24em;color:var(--soft)}
+.vibe b{font:italic 600 16px "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--ink);margin-left:2px}
+.lead{margin:0 auto;max-width:390px;font-size:clamp(16px,2.3vh,19px);line-height:1.45}
 .lead em{color:var(--soft)}
-
 /* polaroids */
-.pols{position:relative;height:215px;margin:34px auto 6px;max-width:380px}
-.pol{position:absolute;top:10px;left:50%;width:min(128px,31vw);padding:8px 8px 36px;background:#fff;border-radius:3px;box-shadow:0 14px 30px -10px rgba(90,75,55,.3),0 2px 6px rgba(90,75,55,.08);transition:transform 1.2s cubic-bezier(.3,1.3,.5,1)}
-.pol i{display:block;aspect-ratio:1;border-radius:2px;position:relative;overflow:hidden}
-.pol span{position:absolute;left:0;right:0;bottom:6px;font:500 19px "Caveat",cursive;color:#6d655c}
+.pols{position:relative;width:100%;height:clamp(74px,12.5vh,118px);flex:none}
+.pol{position:absolute;top:2px;left:50%;width:clamp(64px,10.5vh,98px);padding:5px 5px 20px;background:#fff;border-radius:2px;box-shadow:0 10px 20px -8px rgba(90,75,55,.3),0 1px 4px rgba(90,75,55,.08);transition:transform 1.2s cubic-bezier(.3,1.3,.5,1) 1s}
+.pol i{display:block;aspect-ratio:1;border-radius:1px;position:relative}
+.pol span{position:absolute;left:0;right:0;bottom:2px;font:500 clamp(12px,1.8vh,16px) "Caveat",cursive;color:#6d655c;white-space:nowrap}
 .pol svg{position:absolute;inset:0;margin:auto;width:60%;height:60%}
-.p1{transform:translateX(-50%) rotate(0)}.p2{transform:translateX(-50%) rotate(0)}.p3{transform:translateX(-50%) rotate(0)}
-.pols.on .p1{transform:translateX(-140%) rotate(-8deg)}
-.pols.on .p2{transform:translateX(-50%) translateY(-6px) rotate(2deg);z-index:2}
-.pols.on .p3{transform:translateX(40%) rotate(7deg)}
+.p1,.p2,.p3{transform:translateX(-50%)}
+.opened2 .p1{transform:translateX(-150%) rotate(-8deg)}
+.opened2 .p2{transform:translateX(-50%) translateY(-3px) rotate(2deg);z-index:2}
+.opened2 .p3{transform:translateX(50%) rotate(7deg)}
 .g1{background:radial-gradient(circle at 30% 30%,#fff,#efe7da)}.g2{background:radial-gradient(circle at 60% 40%,#fff,#ebe4d8)}.g3{background:radial-gradient(circle at 40% 60%,#fff,#eee6d9)}
-.memo{margin:4px auto 0;font:500 24px "Caveat",cursive;color:var(--soft)}
-
 /* details */
-.det{margin:34px 0 0;display:grid;gap:14px}
-.item{padding:20px 18px;background:rgba(255,253,249,.85);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px -18px rgba(90,75,55,.35)}
-.item .lb{margin:0 0 6px;font:600 11px "Cinzel",serif;letter-spacing:.38em;color:var(--soft)}
-.item .v{margin:0;font:500 25px/1.25 "Cormorant Garamond",serif;color:var(--ink)}
-.item .s{margin:4px 0 0;font:italic 500 18px "Cormorant Garamond",serif;color:var(--soft)}
-.item a{color:inherit}
-.map{display:inline-block;margin-top:10px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;font:600 11px "Cinzel",serif;letter-spacing:.2em;text-decoration:none;color:var(--ink);background:#fff}
-.map:focus-visible,.btn:focus-visible,.alt:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.sw{display:flex;justify-content:center;gap:10px;margin-top:12px}
-.sw i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);box-shadow:0 4px 10px -4px rgba(90,75,55,.3)}
-.vibe{margin:30px auto 0;max-width:400px;font-size:20px}
-.vibe p{margin:0}
-
+.det{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(255,253,249,.9);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px -18px rgba(90,75,55,.35)}
+.item{padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.item+.item{border-left:1px solid var(--line)}
+.item .lb{margin:0 0 4px;font:600 9.5px "Cinzel",serif;letter-spacing:.3em;color:var(--soft)}
+.item .v{margin:0;font:600 clamp(15px,2.2vh,18px)/1.15 "Cormorant Garamond",serif;color:var(--ink)}
+.item .s{margin:2px 0 0;font:italic 500 clamp(13px,1.9vh,15px)/1.2 "Cormorant Garamond",serif;color:var(--soft)}
+.item a.s{text-decoration:underline;text-underline-offset:2px}
+.sw{display:flex;justify-content:center;gap:4px;margin-top:5px}
+.sw i{width:13px;height:13px;border-radius:50%;border:1px solid var(--line)}
 /* rsvp */
-.rsvp{margin:36px 0 0;padding:26px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(90,75,55,.4)}
-.rsvp h2{margin:0;font:400 44px/1 "Pinyon Script",cursive;color:var(--ink);font-weight:400}
-.rsvp p{margin:8px 0 0;color:var(--soft);font-size:18px}
-.rsvp label{display:block;margin:18px 0 6px;font:600 11px "Cinzel",serif;letter-spacing:.3em;color:var(--soft)}
-.rsvp input{width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font:500 20px "Cormorant Garamond",serif;color:var(--ink);text-align:center}
+.rsvp{width:100%}
+.rsvp .row{display:flex;gap:8px}
+.rsvp input{flex:1;min-width:0;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 18px "Cormorant Garamond",serif;color:var(--ink);text-align:center}
 .rsvp input:focus{outline:2px solid var(--gold);outline-offset:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;min-height:52px;padding:12px 28px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
- font:600 13px "Cinzel",serif;letter-spacing:.18em;color:#fff;background:#6b6258;box-shadow:0 12px 24px -12px rgba(60,50,40,.55)}
-.alt{display:inline-block;margin-top:12px;font:italic 500 17px "Cormorant Garamond",serif;color:var(--soft)}
-.err{min-height:22px;margin-top:6px!important;font-size:16px!important;color:#9a6b5b!important}
-.sign{margin:40px 0 0;font:400 40px "Pinyon Script",cursive;color:var(--ink)}
-.ft{margin:6px 0 0;font:600 11px "Cinzel",serif;letter-spacing:.4em;color:var(--soft)}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
+ font:600 11.5px "Cinzel",serif;letter-spacing:.14em;color:#fff;background:#6b6258;box-shadow:0 10px 20px -10px rgba(60,50,40,.55)}
+.btn:focus-visible,.alt:focus-visible,.item a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sub{margin:6px 0 0;font:italic 500 14.5px "Cormorant Garamond",serif;color:var(--soft)}
+.alt{color:inherit}
+.err{color:#9a6b5b!important;font-style:normal}
+.foot{line-height:1}
+.sign{margin:0;font:400 clamp(28px,4.4vh,36px) "Pinyon Script",cursive;color:var(--ink)}
+.ft{margin:4px 0 0;font:600 10px "Cinzel",serif;letter-spacing:.4em;color:var(--soft)}
+@media (max-height:640px){.pols{display:none}.lead{font-size:15px}}
 /* petals of white */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fl{position:fixed;top:-20px;z-index:2;width:12px;height:12px;border-radius:60% 0 60% 0;background:#fff;box-shadow:0 2px 4px rgba(90,75,55,.18);pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 </style>
 </head>
-<body class="locked">
+<body>
 <div class="sky" aria-hidden="true"></div>
 <div class="leaf" style="width:220px;height:160px;left:-60px;top:12%" aria-hidden="true"></div>
 <div class="leaf" style="width:180px;height:140px;right:-50px;top:46%;animation-delay:-3s" aria-hidden="true"></div>
@@ -128,58 +127,37 @@ h1{margin:6px 0 0;font:400 clamp(82px,25vw,118px)/1 "Pinyon Script",cursive;colo
 </section>
 
 <main id="main" aria-hidden="true">
- <p class="kick rv">THE DAY AFTER</p>
- <h1 class="rv">Chillas</h1>
- <p class="with rv">with<b>MARTIN &amp; RETHABILE</b></p>
- <div class="orn rv" aria-hidden="true">✦</div>
- <p class="lead rv">The vows are said, the dance floor has gone quiet, and now it’s time to <em>exhale</em>. Join us the day after our wedding to chill, relax and reminisce about our big day, together with the people we love most.</p>
-
- <div class="pols rv" id="pols" aria-hidden="true">
-  <div class="pol p1"><i class="g1"><svg viewBox="0 0 60 60"><g fill="none" stroke="#cdbfa8" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="32" r="11"/><circle cx="36" cy="32" r="11"/><path d="M30 14 l3-5 3 5"/></g></svg></i><span>the vows</span></div>
-  <div class="pol p2"><i class="g2"><svg viewBox="0 0 60 60"><g fill="none" stroke="#cdbfa8" stroke-width="2" stroke-linecap="round"><path d="M22 12v26M22 38a5 4 0 1 1-1 0M38 16v22M38 38a5 4 0 1 1-1 0M22 12l16 4"/></g></svg></i><span>the dance floor</span></div>
-  <div class="pol p3"><i class="g3"><svg viewBox="0 0 60 60"><g fill="none" stroke="#cdbfa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H26l-8 7v-7h-4a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z"/><path d="M20 26h20M20 31h12"/></g></svg></i><span>the stories</span></div>
+ <div class="top rv"><p class="kick">THE DAY AFTER</p><h1>Chillas</h1><p class="with"><i>with</i>MARTIN &amp; RETHABILE</p><p class="vibe">♪ THE VIBE · <b>Sunday Soul</b></p></div>
+ <p class="lead rv">The vows are said and the dance floor is quiet, so now we <em>exhale</em>. Join us the day after our wedding to chill, relax and reminisce about our big day, with slow jams, good food and even better company.</p>
+ <div class="pols rv" aria-hidden="true">
+  <div class="pol p1"><i class="g1"><svg viewBox="0 0 60 60"><g fill="none" stroke="#cdbfa8" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="32" r="11"/><circle cx="36" cy="32" r="11"/><path d="M30 14 l3-5 3 5"/></g></svg></i><span>the vows</span></div>
+  <div class="pol p2"><i class="g2"><svg viewBox="0 0 60 60"><g fill="none" stroke="#cdbfa8" stroke-width="2.4" stroke-linecap="round"><path d="M22 12v26M22 38a5 4 0 1 1-1 0M38 16v22M38 38a5 4 0 1 1-1 0M22 12l16 4"/></g></svg></i><span>the dance floor</span></div>
+  <div class="pol p3"><i class="g3"><svg viewBox="0 0 60 60"><g fill="none" stroke="#cdbfa8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H26l-8 7v-7h-4a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z"/><path d="M20 26h20M20 31h12"/></g></svg></i><span>the stories</span></div>
  </div>
- <p class="memo rv">…let’s relive it all over again</p>
-
- <div class="det">
-  <div class="item rv"><p class="lb">WHEN</p><p class="v">Sunday, 28 March 2027</p><p class="s">from 12:00</p></div>
-  <div class="item rv"><p class="lb">WHERE</p><p class="v">26 Protea Street</p><p class="s">Mokopane</p>
-   <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=26+Protea+Street+Mokopane" target="_blank" rel="noopener">OPEN IN MAPS</a></div>
-  <div class="item rv"><p class="lb">DRESS CODE</p><p class="v">All White</p><p class="s">Relaxed, comfy and dressed in white from head to toe</p>
-   <div class="sw" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#fbf7ef"></i><i style="background:#f4eee2"></i></div></div>
+ <div class="det rv">
+  <div class="item"><p class="lb">WHEN</p><p class="v">Sun 28 March</p><p class="s">2027 · from 12:00</p></div>
+  <div class="item"><p class="lb">WHERE</p><p class="v">26 Protea St</p><a class="s" href="https://www.google.com/maps/search/?api=1&amp;query=26+Protea+Street+Mokopane" target="_blank" rel="noopener">Mokopane · map</a></div>
+  <div class="item"><p class="lb">WEAR</p><p class="v">All White</p><p class="s">relaxed &amp; comfy</p><div class="sw" aria-hidden="true"><i style="background:#fff"></i><i style="background:#fbf7ef"></i><i style="background:#f4eee2"></i></div></div>
  </div>
-
- <div class="vibe rv"><p>No schedule, no rush. Just good food, good music, good company and all the stories from the day before.</p></div>
-
- <section class="rsvp rv" aria-labelledby="rh">
-  <h2 id="rh">Will you join us?</h2>
-  <p>Let us know on WhatsApp</p>
-  <label for="nm">YOUR NAME</label>
-  <input id="nm" autocomplete="name" placeholder="Type your name">
-  <p class="err" id="err" aria-live="polite"></p>
-  <a class="btn" id="go" href="https://wa.me/27820573365" target="_blank" rel="noopener">I’LL BE THERE ✦</a><br>
-  <a class="alt" id="go2" href="https://wa.me/27715177619" target="_blank" rel="noopener">or send it to 071 517 7619</a>
+ <section class="rsvp rv" aria-label="RSVP">
+  <div class="row"><label for="nm" class="vh">Your name</label><input id="nm" autocomplete="name" placeholder="Your name"><a class="btn" id="go" href="https://wa.me/27820573365" target="_blank" rel="noopener">I’LL BE THERE</a></div>
+  <p class="sub" id="sub" aria-live="polite">RSVP on WhatsApp · or send to <a class="alt" id="go2" href="https://wa.me/27715177619" target="_blank" rel="noopener">071 517 7619</a></p>
  </section>
-
- <p class="sign rv">Martin &amp; Rethabile</p>
- <p class="ft rv">28 · 03 · 2027 · MOKOPANE</p>
+ <div class="foot rv"><p class="sign">Martin &amp; Rethabile</p><p class="ft">28 · 03 · 2027 · MOKOPANE</p></div>
 </main>
 
 <script>
 (()=>{
  const $=id=>document.getElementById(id),main=$('main');
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
  function petals(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const f=document.createElement('i');f.className='fl';
   f.style.left=Math.random()*100+'vw';f.style.setProperty('--dx',(Math.random()*120-60)+'px');f.style.animationDuration=(5+Math.random()*4)+'s';f.style.animationDelay=(Math.random()*2.5)+'s';
   const s=7+Math.random()*8;f.style.width=f.style.height=s+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),12000)}}
  $('open').addEventListener('click',()=>{if(document.body.classList.contains('opened'))return;document.body.classList.add('opened');
-  setTimeout(()=>{document.body.classList.remove('locked');main.removeAttribute('aria-hidden');document.querySelectorAll('.rv').forEach(el=>io.observe(el));$('cover').setAttribute('aria-hidden','true');petals(26);
-   const p=$('pols');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>p.classList.add('on'),500);o.disconnect()}},{threshold:.4}).observe(p)},1500)});
+  setTimeout(()=>{main.removeAttribute('aria-hidden');$('cover').setAttribute('aria-hidden','true');document.body.classList.add('opened2');petals(26)},1400)});
  const msg=n=>encodeURIComponent(`Hi Martin & Rethabile! 🤍 ${n} here. Count me in for the Chillas on Sunday, 28 March 2027, all in white ✨`);
- function send(e,num){const n=$('nm').value.trim();if(!n){e.preventDefault();$('err').textContent='Please type your name first';$('nm').focus();return}
-  $('err').textContent='';e.currentTarget.href=`https://wa.me/${num}?text=${msg(n)}`}
+ function send(e,num){const n=$('nm').value.trim();if(!n){e.preventDefault();$('sub').innerHTML='<span class="err">Please type your name first</span>';$('nm').focus();return}
+  e.currentTarget.href=`https://wa.me/${num}?text=${msg(n)}`}
  $('go').addEventListener('click',e=>send(e,'27820573365'));$('go2').addEventListener('click',e=>send(e,'27715177619'));
- $('nm').addEventListener('input',()=>$('err').textContent='');
 })();
 </script>
 </body>

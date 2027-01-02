@@ -104,6 +104,11 @@ h1{margin:2px 0 0;font:400 clamp(58px,11vh,96px)/1 "Pinyon Script",cursive;color
 .sign{margin:0;font:400 clamp(28px,4.4vh,36px) "Pinyon Script",cursive;color:var(--ink)}
 .ft{margin:4px 0 0;font:600 10px "Cinzel",serif;letter-spacing:.4em;color:var(--soft)}
 @media (max-height:640px){.pols{display:none}.lead{font-size:15px}}
+.mus{position:fixed;z-index:30;right:14px;top:calc(12px + env(safe-area-inset-top));display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(237,229,216,.85);color:var(--ink);font:600 10px "Cinzel",serif;letter-spacing:.16em;cursor:pointer;box-shadow:0 6px 14px -8px rgba(60,45,30,.5)}
+.mus.on{display:flex}.mus .nt{font-size:15px;display:inline-block;animation:bob 1.3s ease-in-out infinite}
+.mus.off{opacity:.65}.mus.off .nt{animation:none;text-decoration:line-through}
+.mus:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-8deg)}}
 /* petals of white */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fl{position:fixed;top:-20px;z-index:2;width:12px;height:12px;border-radius:60% 0 60% 0;background:#f4efe6;box-shadow:0 2px 4px rgba(90,75,55,.18);pointer-events:none;animation:fall linear forwards}
@@ -126,6 +131,8 @@ h1{margin:2px 0 0;font:400 clamp(58px,11vh,96px)/1 "Pinyon Script",cursive;color
  </button>
 </section>
 
+<button class="mus" id="mus" aria-label="Mute music" aria-pressed="false"><span class="nt">♪</span><span id="mlab">MUSIC ON</span></button>
+<audio id="song" src="song.mp3" preload="auto" loop playsinline></audio>
 <main id="main" aria-hidden="true">
  <div class="top rv"><p class="kick">THE DAY AFTER</p><h1>Chillas</h1><p class="with"><i>with</i>MARTIN &amp; RETHABILE</p><p class="vibe">♪ THE VIBE · <b>Sunday Soul</b></p></div>
  <p class="lead rv">The vows are said and the dance floor is quiet, so now we <em>exhale</em>. Join us the day after our wedding to chill, relax and reminisce about our big day, with slow jams, good food and even better company.</p>
@@ -152,6 +159,10 @@ h1{margin:2px 0 0;font:400 clamp(58px,11vh,96px)/1 "Pinyon Script",cursive;color
  function petals(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const f=document.createElement('i');f.className='fl';
   f.style.left=Math.random()*100+'vw';f.style.setProperty('--dx',(Math.random()*120-60)+'px');f.style.animationDuration=(5+Math.random()*4)+'s';f.style.animationDelay=(Math.random()*2.5)+'s';
   const s=7+Math.random()*8;f.style.width=f.style.height=s+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),12000)}}
+ const mus=$('mus'),song=$('song');song.volume=.8;
+ const setM=on=>{mus.classList.toggle('off',!on);$('mlab').textContent=on?'MUSIC ON':'MUSIC OFF';mus.setAttribute('aria-pressed',!on);mus.setAttribute('aria-label',on?'Mute music':'Play music')};
+ mus.addEventListener('click',()=>{if(song.paused){song.play().catch(()=>{});setM(true)}else{song.pause();setM(false)}});
+ $('open').addEventListener('click',()=>{if(!song.paused)return;song.currentTime=0;song.play().then(()=>setM(true)).catch(()=>setM(false));setTimeout(()=>mus.classList.add('on'),1400)});
  $('open').addEventListener('click',()=>{if(document.body.classList.contains('opened'))return;document.body.classList.add('opened');
   setTimeout(()=>{main.removeAttribute('aria-hidden');$('cover').setAttribute('aria-hidden','true');document.body.classList.add('opened2');petals(26)},1400)});
  const msg=n=>encodeURIComponent(`Hi Martin & Rethabile! 🤍 ${n} here. Count me in for the Chillas on Sunday, 28 March 2027, all in white ✨`);
